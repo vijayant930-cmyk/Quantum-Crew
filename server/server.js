@@ -10,7 +10,9 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const dataPath = join(__dirname, "data.json");
-const applicationsPath = join(__dirname, "applications.json");
+const applicationsPath =
+  process.env.APPLICATIONS_PATH?.trim() ||
+  join(__dirname, "applications.json");
 const adminPath = join(__dirname, "admin.html");
 const adminScriptPath = join(__dirname, "admin.js");
 const distPath = join(rootDir, "dist");

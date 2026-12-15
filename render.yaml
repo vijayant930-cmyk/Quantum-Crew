@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: quantum-crew
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm run backend
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CORS_ORIGIN
+        value: https://quantumcrew.in
+      - key: COOKIE_SECURE
+        value: true
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: SESSION_SECRET
+        sync: false
+      - key: ADMIN_USERS_JSON
+        sync: false
+      - key: APPLICATIONS_PATH
+        value: /var/data/applications.json
+    disk:
+      name: quantum-crew-data
+      mountPath: /var/data
+      sizeGB: 1

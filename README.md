@@ -157,6 +157,18 @@ The production output is written to `dist/`.
 4. Keep the custom domain configured separately if publishing at
    `https://quantumcrew.in/`.
 
+## Deploy the Node backend on Render
+
+The repository includes `render.yaml` for a Node web service that builds the
+frontend, serves it from the same domain, and exposes `/api/*`.
+
+1. Open the Render Blueprint deploy URL:
+   `https://render.com/deploy?repo=https://github.com/vijayant930-cmyk/Quantum-Crew`
+2. Enter `SESSION_SECRET` and `ADMIN_USERS_JSON` when prompted.
+3. Add `quantumcrew.in` as a custom domain in Render.
+4. Update the domain DNS records to point to Render instead of GitHub Pages.
+5. Keep `CORS_ORIGIN=https://quantumcrew.in` and HTTPS cookie settings.
+
 ## Add a project
 
 Add an object to the `projects` array in `src/data.js`. Provide:
