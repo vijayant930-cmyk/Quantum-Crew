@@ -75,6 +75,18 @@ The public website footer includes a direct `FOUNDER LOGIN` link to
 `https://quantumcrew.in/admin/login`, so founders can access the login page
 without running npm.
 
+## Deploy the backend
+
+The repository includes `render.yaml` for a Node web service that builds the
+frontend, serves the static site, and exposes `/api/*`.
+
+Open:
+
+`https://render.com/deploy?repo=https://github.com/vijayant930-cmyk/Quantum-Crew`
+
+Enter `SESSION_SECRET` and `ADMIN_USERS_JSON` when Render asks for them.
+Attach `quantumcrew.in` as the custom domain and update DNS to Render.
+
 The example cookie settings are for local HTTP. For a production HTTPS host,
 set `COOKIE_SECURE=true` and `COOKIE_SAMESITE=none`.
 
