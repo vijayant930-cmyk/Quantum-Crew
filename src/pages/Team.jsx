@@ -1,7 +1,10 @@
-import { futureStructure, team } from "../data";
+import { futureStructure, team as staticTeam } from "../data";
+import { useContent } from "../content";
 import { PageHero, Reveal, SectionHeading } from "../components/Ui";
 
 export default function Team() {
+  const team = useContent("team", staticTeam);
+
   return (
     <>
       <PageHero
@@ -26,6 +29,9 @@ export default function Team() {
               <div className="avatar">{member.name.slice(0, 1)}</div>
               <h3>{member.name}</h3>
               <span className="meta-label">{member.role}</span>
+              {member.isTeamLeader && (
+                <span className="status-badge">Team leader</span>
+              )}
               <p>{member.interests}</p>
               <p>{member.bio}</p>
               <span className="profile-placeholder">

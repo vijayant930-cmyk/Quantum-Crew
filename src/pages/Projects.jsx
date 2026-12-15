@@ -1,4 +1,5 @@
-import { projects } from "../data";
+import { projects as staticProjects } from "../data";
+import { useContent } from "../content";
 import {
   ArrowLink,
   PageHero,
@@ -17,6 +18,8 @@ const categories = [
 ];
 
 export default function Projects() {
+  const projects = useContent("projects", staticProjects);
+
   return (
     <>
       <PageHero

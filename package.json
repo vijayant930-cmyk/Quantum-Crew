@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "backend": "node server/server.js",
+    "hash-password": "node server/hash-password.js",
+    "start": "node server/server.js",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -13,7 +16,11 @@
     "vite": "^6.0.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router-dom": "^7.1.1"
+    "react-router-dom": "^7.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1"
   },
   "devDependencies": {}
 }

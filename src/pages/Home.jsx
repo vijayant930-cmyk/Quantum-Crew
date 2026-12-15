@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
-import { divisions, events, projects, team } from "../data";
+import {
+  divisions,
+  events as staticEvents,
+  projects as staticProjects,
+  team as staticTeam,
+} from "../data";
+import { useContent } from "../content";
 import {
   ArrowLink,
   Reveal,
@@ -8,6 +14,10 @@ import {
 } from "../components/Ui";
 
 export default function Home() {
+  const projects = useContent("projects", staticProjects);
+  const events = useContent("events", staticEvents);
+  const team = useContent("team", staticTeam);
+
   return (
     <>
       <section className="home-hero section-shell">

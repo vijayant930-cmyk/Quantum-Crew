@@ -12,6 +12,9 @@ technology collective.
 - `src/components/Ui.jsx` — reusable page hero, section heading and reveal
   components.
 - `src/data.js` — centralized divisions, projects, events, team and FAQ data.
+- `src/content.js` — optional backend content loader with static fallback.
+- `server/server.js` — authenticated JSON backend and content API.
+- `server/admin.html` / `server/admin.js` — simple content admin UI.
 - `src/pages/` — home, about, divisions, projects, events, team and join pages.
 - `src/styles.css` — design system, responsive layout and motion.
 - `assets/qc-mark.svg` — existing Quantum Crew mark used by the site.
@@ -30,6 +33,101 @@ npm run dev
 ```
 
 Open the local URL printed by Vite.
+
+## Simple content backend
+
+The backend stores events, projects and team members in `server/data.json`.
+It exposes public read endpoints and session-protected create, update and
+delete endpoints.
+
+1. Copy `.env.example` to `.env`.
+2. Set a long random `SESSION_SECRET`.
+3. Generate password hashes for each founding-member account:
+
+```powershell
+npm run hash-password -- "choose-a-strong-password"
+```
+
+4. Set `ADMIN_USERS_JSON` to a JSON array containing only the founding
+   members' IDs, names and generated password hashes:
+
+```text
+ADMIN_USERS_JSON=[{"id":"suryansh","name":"Suryansh","passwordHash":"scrypt$..."}]
+```
+
+Keep the password hashes and session secret in the server environment, never
+in the frontend or repository.
+
+5. Set `CORS_ORIGIN` to the frontend origin, for example
+   `https://quantumcrew.in`.
+6. Start the backend:
+
+```powershell
+npm run backend
+```
+
+The backend listens on `http://localhost:3001` by default. Open
+`http://localhost:3001/admin` to manage content.
+
+The example cookie settings are for local HTTP. For a production HTTPS host,
+set `COOKIE_SECURE=true` and `COOKIE_SAMESITE=none`.
+
+The admin UI uses an HTTP-only server session and an individual founding-member
+login. A member can sign in with the configured ID or optional email address.
+The posting forms include event dates/times, registration deadlines, status,
+participation status, team leader and team members. Project forms include
+project status, timeline, technologies, team leader and team members. Team
+forms include a team-leader checkbox and member profile fields.
+
+## Connect the static frontend to the backend
+
+Set `VITE_CONTENT_API_URL` in `.env.local`, for example:
+
+```text
+VITE_CONTENT_API_URL=http://localhost:3001
+```
+
+Restart Vite after changing it. When the API is configured, project, event and
+team pages load the backend collection. If the API is unavailable, the
+frontend keeps the static fallback data from `src/data.js`.
+
+For GitHub Pages, deploy the backend to a Node-compatible host and set
+`VITE_CONTENT_API_URL` to that host before running `npm run build`. GitHub
+Pages itself cannot run the Node backend.
+
+## Content API
+
+Public reads:
+
+- `GET /api/content/projects`
+- `GET /api/content/events`
+- `GET /api/content/team`
+
+Authenticated writes require a valid founding-member session cookie:
+
+- `POST /api/admin/:collection`
+- `PUT /api/admin/:collection/:slug`
+- `DELETE /api/admin/:collection/:slug`
+
+The collection must be `projects`, `events`, or `team`.
+
+Authentication endpoints:
+
+- `POST /api/auth/login` with `email` and `password`
+- `GET /api/auth/me`
+- `POST /api/auth/logout`
+
+## Adding or updating content
+
+Sign in at `/admin`, select Events, Projects or Team members, then choose an
+existing entry or click New entry. The forms save timestamps automatically:
+
+- `createdAt` is set when an entry is first added.
+- `updatedAt` is refreshed whenever an entry is saved.
+- Event date, event time, deadline and deadline time are stored separately.
+- Team members are entered as comma-separated names.
+- Team leader can be selected by entering the member's name.
+- The Team members form has a Team leader checkbox.
 
 ## Production build
 

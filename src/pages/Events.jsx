@@ -1,4 +1,5 @@
-import { events } from "../data";
+import { events as staticEvents } from "../data";
+import { useContent } from "../content";
 import {
   ArrowLink,
   PageHero,
@@ -17,6 +18,8 @@ const categories = [
 ];
 
 export default function Events() {
+  const events = useContent("events", staticEvents);
+
   return (
     <>
       <PageHero

@@ -1,5 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
-import { projects } from "../data";
+import { projects as staticProjects } from "../data";
+import { useContent } from "../content";
 import {
   ArrowLink,
   PageHero,
@@ -9,6 +10,7 @@ import {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const projects = useContent("projects", staticProjects);
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) return <Navigate to="/projects" replace />;
@@ -42,10 +44,22 @@ export default function ProjectDetail() {
           <Reveal className="detail-panel">
             <span className="meta-label">TEAM MEMBERS</span>
             <ul>
-              {project.team.map((item) => (
+              {(project.teamMembers || project.team || []).map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
+          </Reveal>
+          <Reveal className="detail-panel">
+            <span className="meta-label">TEAM LEADER</span>
+            <p>{project.teamLeader || "To be confirmed"}</p>
+          </Reveal>
+          <Reveal className="detail-panel">
+            <span className="meta-label">PROJECT TIMELINE</span>
+            <p>
+              Start: {project.startDate || "To be confirmed"}
+              <br />
+              End: {project.endDate || "To be confirmed"}
+            </p>
           </Reveal>
         </div>
         <Reveal className="project-actions">
