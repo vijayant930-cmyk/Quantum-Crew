@@ -206,21 +206,20 @@ Edit the `team` array in `src/data.js`. The current order is:
 Roles, biographies and social links should be confirmed before publication.
 The proposed future structure is separate from confirmed appointments.
 
-## Connect the membership form backend
+## Join form email delivery
 
-The Join page uses `VITE_CONTENT_API_URL` when configured and posts to
-`/api/applications`. The backend stores the application in
-`server/applications.json` and reports success only after the write succeeds.
+The Join page sends applications to `quantum.crew07@gmail.com` through
+Web3Forms.
 
-For a separate Formspree or JSON-compatible provider:
+The GitHub Pages workflow sets:
 
-1. Copy `.env.example` to `.env.local`.
-2. Set `VITE_MEMBERSHIP_FORM_ENDPOINT` to the provider endpoint.
-3. Restart the development server or rebuild.
+```text
+VITE_MEMBERSHIP_FORM_ENDPOINT=https://api.web3forms.com/submit
+VITE_WEB3FORMS_ACCESS_KEY=ae43ed31-7f00-4b09-91ad-3e72066eb967
+```
 
-If neither backend URL is configured, the form remains usable for validation
-but displays a clear "backend not configured" error and does not claim that
-information was stored.
+The Web3Forms access key is public and works as an alias to the destination
+email. The form reports success only after Web3Forms accepts the request.
 
 Never commit a private credential or secret. Public form endpoints are
 configuration values, but provider-specific security rules should still be

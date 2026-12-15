@@ -2,8 +2,12 @@ import { useState } from "react";
 import { divisions, faqs } from "../data";
 import { PageHero, Reveal, SectionHeading } from "../components/Ui";
 
-const apiUrl = import.meta.env.VITE_CONTENT_API_URL?.trim().replace(/\/+$/, "");
-const formEndpoint = import.meta.env.VITE_MEMBERSHIP_FORM_ENDPOINT?.trim();
+const formEndpoint =
+  import.meta.env.VITE_MEMBERSHIP_FORM_ENDPOINT?.trim() ||
+  "https://api.web3forms.com/submit";
+const accessKey =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ||
+  "ae43ed31-7f00-4b09-91ad-3e72066eb967";
 
 export default function Join() {
   const [status, setStatus] = useState({ type: "idle", message: "" });
@@ -21,59 +25,27 @@ export default function Join() {
       return;
     }
 
-    if (!apiUrl && !formEndpoint) {
-      setStatus({
-        type: "error",
-        message:
-          "The membership form backend is not configured yet. Your information has not been submitted or stored.",
-      });
-      return;
-    }
-
     setStatus({ type: "submitting", message: "Submitting your interest…" });
 
     try {
-      const response = await fetch(
-        apiUrl ? `${apiUrl}/api/applications` : formEndpoint,
-        {
-          method: "POST",
-          headers: apiUrl
-            ? { "Content-Type": "application/json", Accept: "application/json" }
-            : { Accept: "application/json" },
-          body: apiUrl
-            ? JSON.stringify({
-                fullName: form.fullName.value.trim(),
-                email: form.email.value.trim(),
-                phone: form.phone.value.trim(),
-                college: form.college.value.trim(),
-                degree: form.degree.value.trim(),
-                academicYear: form.academicYear.value,
-                city: form.city.value.trim(),
-                area: form.area.value,
-                skills: form.skills.value.trim(),
-                portfolio: form.portfolio.value.trim(),
-                linkedin: form.linkedin.value.trim(),
-                why: form.why.value.trim(),
-                contribute: form.contribute.value.trim(),
-                privacyConsent: form.privacyConsent.checked,
-                website: form.website.value,
-              })
-            : new FormData(form),
-        },
-      );
+      const response = await fetch(formEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
 
       if (!response.ok) {
         throw new Error(`Submission failed with status ${response.status}`);
       }
 
       const body = await response.json().catch(() => ({}));
+      if (body.success === false || body.success === "false") {
+        throw new Error("Email delivery was rejected.");
+      }
       form.reset();
       setStatus({
         type: "success",
-        message:
-          body.status === "stored"
-            ? "Your interest was received and stored."
-            : "Your interest was submitted to the configured form backend.",
+        message: "Your interest was sent to quantum.crew07@gmail.com.",
       });
     } catch (error) {
       setStatus({
@@ -160,6 +132,10 @@ export default function Join() {
         />
         <Reveal className="form-shell">
           <form onSubmit={handleSubmit} noValidate={false}>
+            <input type="hidden" name="access_key" value={accessKey} />
+            <input type="hidden" name="subject" value="New Quantum Crew membership application" />
+            <input type="hidden" name="from_name" value="Quantum Crew website" />
+            <input type="hidden" name="botcheck" value="" />
             <div className="form-grid">
               <label>
                 Full name *
@@ -249,9 +225,9 @@ export default function Join() {
               </span>
             </label>
             <p className="privacy-note">
-              Privacy: applicant information is sent to the configured backend
-              for review. Do not submit confidential information. Applications
-              are used only for Quantum Crew membership review and follow-up.
+              Privacy: applicant information is sent by email to
+              quantum.crew07@gmail.com for membership review. Do not submit
+              confidential information.
             </p>
             <button
               className="primary-button"

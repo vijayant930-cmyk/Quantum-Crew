@@ -41,7 +41,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_CONTENT_API_URL: https://quantumcrew.in
+          VITE_MEMBERSHIP_FORM_ENDPOINT: https://api.web3forms.com/submit
+          VITE_WEB3FORMS_ACCESS_KEY: ae43ed31-7f00-4b09-91ad-3e72066eb967
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
