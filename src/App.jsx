@@ -16,6 +16,8 @@ import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import Team from "./pages/Team";
 import Join from "./pages/Join";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const metadata = {
   "/": [
@@ -100,6 +102,8 @@ export default function App() {
           <Route path="/events/:slug" element={<EventDetail />} />
           <Route path="/team" element={<Team />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/admin-login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminDashboard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

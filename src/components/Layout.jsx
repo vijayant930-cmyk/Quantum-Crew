@@ -67,7 +67,7 @@ export default function Layout({ children }) {
 
       <footer className="site-footer section-shell">
         <div className="footer-top">
-          <Link className="brand" to="/">
+          <Link className="brand" to="/admin-login" aria-label="Founder login">
             <img src={markUrl} alt="" width="32" height="32" />
             <span>
               QUANTUM<span className="brand-light">CREW</span>
@@ -93,12 +93,6 @@ export default function Layout({ children }) {
               rel="noopener noreferrer"
             >
               GITHUB ↗
-            </a>
-            <a
-              href="https://quantumcrew.in/admin/login"
-              rel="noopener noreferrer"
-            >
-              FOUNDER LOGIN ↗
             </a>
             <a
               href="https://www.instagram.com/quantumcrew.in"

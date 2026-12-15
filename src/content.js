@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getCollection } from "./adminStorage";
 
 const apiUrl = import.meta.env.VITE_CONTENT_API_URL?.trim().replace(/\/+$/, "");
 
@@ -6,6 +7,8 @@ export function useContent(collection, fallback) {
   const [items, setItems] = useState(fallback);
 
   useEffect(() => {
+    const localItems = getCollection(collection);
+    if (localItems !== fallback) setItems(localItems);
     if (!apiUrl) return undefined;
 
     const controller = new AbortController();

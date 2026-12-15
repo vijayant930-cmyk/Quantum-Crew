@@ -596,6 +596,130 @@ a.profile-placeholder:hover {
   overflow: hidden;
 }
 
+.admin-login {
+  min-height: calc(100vh - 82px);
+  display: grid;
+  place-items: center;
+  padding: 80px 0;
+}
+
+.admin-login-panel,
+.admin-dashboard {
+  width: min(760px, 100%);
+  padding: 34px;
+  border: 1px solid var(--line);
+  background: var(--secondary);
+}
+
+.admin-login-panel h1,
+.admin-dashboard h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(42px, 6vw, 68px);
+  letter-spacing: -0.06em;
+}
+
+.admin-login-panel p,
+.admin-dashboard-head p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.admin-login-panel form {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.admin-login-panel label {
+  display: grid;
+  gap: 8px;
+  color: #b7c1bc;
+  font-size: 12px;
+}
+
+.admin-login-panel .primary-button {
+  width: fit-content;
+  border: 0;
+  cursor: pointer;
+}
+
+.admin-dashboard {
+  width: min(1180px, 100%);
+  margin-top: 70px;
+  margin-bottom: 70px;
+}
+
+.admin-dashboard-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: flex-end;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 30px 0 18px;
+  flex-wrap: wrap;
+}
+
+.admin-tabs button,
+.admin-entry-list button {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  background: #0b1011;
+  color: #aeb8b4;
+  cursor: pointer;
+}
+
+.admin-tabs button.active {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.admin-workspace {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+}
+
+.admin-workspace aside,
+.admin-editor {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: #0b1011;
+}
+
+.admin-entry-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.admin-editor label {
+  display: grid;
+  gap: 8px;
+  color: #b7c1bc;
+  font-size: 12px;
+}
+
+.admin-editor textarea {
+  min-height: 430px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.admin-actions button {
+  margin-top: 0;
+  cursor: pointer;
+}
+
 .join-banner {
   margin-top: 110px;
   margin-bottom: 110px;
@@ -949,6 +1073,16 @@ a.profile-placeholder:hover {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+}
+
+.admin-dashboard-head,
+.admin-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.admin-dashboard {
+  padding: 22px;
 }
 
 .form-grid label {

@@ -71,31 +71,16 @@ The backend listens on `http://localhost:3001` by default. Open
 Successful login redirects to the protected `http://localhost:3001/admin`
 dashboard. Unauthenticated dashboard requests redirect back to the login page.
 
-The public website footer includes a direct `FOUNDER LOGIN` link to
-`https://quantumcrew.in/admin/login`, so founders can access the login page
-without running npm.
+## Browser-only founder access
 
-## Deploy the backend
+The footer logo is the hidden entry to the browser-only founder login.
+The static frontend route is `/#/admin-login`, and the dashboard is
+`/#/admin`.
 
-The repository includes `render.yaml` for a Node web service that builds the
-frontend, serves the static site, and exposes `/api/*`.
-
-Open:
-
-`https://render.com/deploy?repo=https://github.com/vijayant930-cmyk/Quantum-Crew`
-
-Enter `SESSION_SECRET` and `ADMIN_USERS_JSON` when Render asks for them.
-Attach `quantumcrew.in` as the custom domain and update DNS to Render.
-
-The example cookie settings are for local HTTP. For a production HTTPS host,
-set `COOKIE_SECURE=true` and `COOKIE_SAMESITE=none`.
-
-The admin UI uses an HTTP-only server session and an individual founding-member
-login. A member can sign in with the configured ID or optional email address.
-The posting forms include event dates/times, registration deadlines, status,
-participation status, team leader and team members. Project forms include
-project status, timeline, technologies, team leader and team members. Team
-forms include a team-leader checkbox and member profile fields.
+This mode uses browser localStorage for the four founder accounts and for
+events, projects and team edits. It works without npm or a backend. It is
+local-only and is not secure against browser inspection or account sharing.
+Changes are visible only in the browser where they are saved.
 
 ## Connect the static frontend to the backend
 
@@ -175,18 +160,6 @@ The production output is written to `dist/`.
    relative asset paths are enabled by `vite.config.js`.
 4. Keep the custom domain configured separately if publishing at
    `https://quantumcrew.in/`.
-
-## Deploy the Node backend on Render
-
-The repository includes `render.yaml` for a Node web service that builds the
-frontend, serves it from the same domain, and exposes `/api/*`.
-
-1. Open the Render Blueprint deploy URL:
-   `https://render.com/deploy?repo=https://github.com/vijayant930-cmyk/Quantum-Crew`
-2. Enter `SESSION_SECRET` and `ADMIN_USERS_JSON` when prompted.
-3. Add `quantumcrew.in` as a custom domain in Render.
-4. Update the domain DNS records to point to Render instead of GitHub Pages.
-5. Keep `CORS_ORIGIN=https://quantumcrew.in` and HTTPS cookie settings.
 
 ## Add a project
 
