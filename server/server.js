@@ -17,6 +17,7 @@ const adminPath = join(__dirname, "admin.html");
 const adminScriptPath = join(__dirname, "admin.js");
 const loginPath = join(__dirname, "login.html");
 const loginScriptPath = join(__dirname, "login.js");
+const faviconPath = join(rootDir, "assets", "qc-mark.svg");
 const distPath = join(rootDir, "dist");
 const collections = new Set(["projects", "events", "team"]);
 
@@ -403,6 +404,10 @@ app.get("/admin", requireAdminPage, (_request, response) => {
 
 app.get("/admin.js", requireAdminPage, (_request, response) => {
   response.sendFile(adminScriptPath);
+});
+
+app.get("/favicon.svg", (_request, response) => {
+  response.sendFile(faviconPath);
 });
 
 app.use(express.static(distPath));
