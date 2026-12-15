@@ -280,6 +280,6 @@ export const faqs = [
   {
     question: "How will applications be handled?",
     answer:
-      "The form is designed to send information to a configured backend. Until that backend is supplied, submissions are not stored.",
+      "Applications are sent by email to quantum.crew07@gmail.com for membership review and follow-up.",
   },
 ];
