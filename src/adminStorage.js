@@ -6,24 +6,24 @@ import {
 
 export const ADMIN_ACCOUNTS = [
   {
-    id: "suryansh",
+    id: "suryanshqc",
     name: "Suryansh",
-    passwordHash: "377a93bd702e2eb464d0cd311cdb3fd90b6740b58a821e9a332377cde64192b8",
+    passwordHash: "46a67ff6657b8c0f69702620ecbf91931f19ec65f2ebd43976c7ccc6ba9ef203",
   },
   {
-    id: "govind",
+    id: "govindqc",
     name: "Govind",
-    passwordHash: "913dbca081f729c86d70ebbfc076cfcf4a7ec8cf303ce954551fbd99d0166b73",
+    passwordHash: "abc33d3e17aab8e40175d6f0eb5a4304655a2dd264c67919df91979147dccda2",
   },
   {
-    id: "vijayant",
+    id: "vijayantqc",
     name: "Vijayant Singh",
-    passwordHash: "6a721f6f3095921cba094b41bc2b04907c16f04c9fa8880b831b349c64c65db6",
+    passwordHash: "15cbb708e3ce4d25ece2e25b0b831022acb2cd30659b532bfb89930dfe508242",
   },
   {
-    id: "sumit",
+    id: "sumitqc",
     name: "Sumit Mishra",
-    passwordHash: "b547c276465fae79fc03e8f2ad4c3d47dbbace39fff06eb8b33051d3429a8819",
+    passwordHash: "836a8f3fcac491ca098b31f2527a38bb49c0b473604822002cce6a4fd10406b3",
   },
 ];
 
