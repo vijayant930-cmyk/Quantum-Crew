@@ -15,6 +15,8 @@ const applicationsPath =
   join(__dirname, "applications.json");
 const adminPath = join(__dirname, "admin.html");
 const adminScriptPath = join(__dirname, "admin.js");
+const loginPath = join(__dirname, "login.html");
+const loginScriptPath = join(__dirname, "login.js");
 const distPath = join(rootDir, "dist");
 const collections = new Set(["projects", "events", "team"]);
 
@@ -135,6 +137,15 @@ function verifyPassword(password, encodedHash) {
 function requireAdmin(request, response, next) {
   if (!request.session?.adminUser) {
     response.status(401).json({ error: "Sign in to manage content." });
+    return;
+  }
+
+  next();
+}
+
+function requireAdminPage(request, response, next) {
+  if (!request.session?.adminUser) {
+    response.redirect("/admin/login");
     return;
   }
   next();
@@ -378,11 +389,19 @@ app.delete(
   },
 );
 
-app.get("/admin", (_request, response) => {
+app.get("/admin/login", (_request, response) => {
+  response.sendFile(loginPath);
+});
+
+app.get("/admin/login.js", (_request, response) => {
+  response.sendFile(loginScriptPath);
+});
+
+app.get("/admin", requireAdminPage, (_request, response) => {
   response.sendFile(adminPath);
 });
 
-app.get("/admin.js", (_request, response) => {
+app.get("/admin.js", requireAdminPage, (_request, response) => {
   response.sendFile(adminScriptPath);
 });
 

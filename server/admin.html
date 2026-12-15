@@ -22,8 +22,6 @@
         border: 1px solid #273331;
         background: #101518;
       }
-      .login-panel { max-width: 460px; margin: 48px auto; }
-      .login-panel form, .entry-form { display: grid; gap: 14px; }
       .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
       .form-grid {
         display: grid;
@@ -70,149 +68,132 @@
     <main>
       <h1>Quantum Crew Content Admin</h1>
       <p class="note">
-        Only configured founding-member accounts can sign in. Use the forms
-        below to add or update events, projects and team profiles.
+        Founding-member dashboard for events, projects, team profiles and
+        membership applications.
       </p>
+      <div class="row">
+        <p id="signed-in-as" class="note"></p>
+        <button id="logout" type="button">Sign out</button>
+      </div>
+      <div class="tabs" aria-label="Content collection">
+        <button data-collection="events" class="active" type="button">Events</button>
+        <button data-collection="projects" type="button">Projects</button>
+        <button data-collection="team" type="button">Team members</button>
+        <button data-collection="applications" type="button">Applications</button>
+      </div>
 
-      <section id="login-panel" class="panel login-panel">
-        <h2>Founding-member sign in</h2>
-        <form id="login-form">
-          <label for="login">Member ID or email</label>
-          <input id="login" name="login" required autocomplete="username" />
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" required autocomplete="current-password" />
-          <button class="primary" type="submit">Sign in</button>
-        </form>
-        <div id="login-status" class="status" role="status" aria-live="polite"></div>
-      </section>
-
-      <section id="admin-content" hidden>
-        <div class="row">
-          <p id="signed-in-as" class="note"></p>
-          <button id="logout" type="button">Sign out</button>
-        </div>
-        <div class="tabs" aria-label="Content collection">
-          <button data-collection="events" class="active" type="button">Events</button>
-          <button data-collection="projects" type="button">Projects</button>
-          <button data-collection="team" type="button">Team members</button>
-          <button data-collection="applications" type="button">Applications</button>
+      <section class="layout">
+        <div class="panel">
+          <div class="row">
+            <button id="new-entry" class="primary" type="button">New entry</button>
+            <button id="refresh" type="button">Refresh</button>
+          </div>
+          <div id="entry-list" class="entry-list"></div>
         </div>
 
-        <section class="layout">
-          <div class="panel">
+        <div class="panel">
+          <form id="event-form" class="entry-form">
+            <h2>Event details</h2>
+            <div class="form-grid">
+              <label>Slug *<input name="slug" required /></label>
+              <label>Event name *<input name="name" required /></label>
+              <label>Category *<select name="category" required>
+                <option>Hackathons</option><option>Coding competitions</option>
+                <option>Technical events</option><option>Workshops</option>
+                <option>Seminars</option><option>Internal build sessions</option>
+              </select></label>
+              <label>Status *<select name="status" required>
+                <option>Planning</option><option>Upcoming</option>
+                <option>Registration Open</option><option>Completed</option>
+                <option>Participated</option>
+              </select></label>
+              <label>Organiser<input name="organiser" /></label>
+              <label>Location / online status<input name="location" /></label>
+              <label>Event date<input name="date" type="date" /></label>
+              <label>Event time<input name="time" type="time" /></label>
+              <label>Registration deadline<input name="deadline" type="date" /></label>
+              <label>Deadline time<input name="deadlineTime" type="time" /></label>
+              <label>Participation status<input name="participationStatus" /></label>
+              <label>Official registration URL<input name="registrationUrl" type="url" /></label>
+              <label>Team leader<input name="teamLeader" /></label>
+              <label>Team members<input name="teamMembers" placeholder="Comma-separated names" /></label>
+              <label class="full">Status detail<textarea name="statusDetail"></textarea></label>
+              <label class="full">Event details<textarea name="detail"></textarea></label>
+              <label>Created at<input name="createdAt" type="datetime-local" /></label>
+              <label>Updated at<input name="updatedAt" type="datetime-local" /></label>
+            </div>
             <div class="row">
-              <button id="new-entry" class="primary" type="button">New entry</button>
-              <button id="refresh" type="button">Refresh</button>
+              <button class="primary" type="submit">Save event</button>
+              <button id="delete-event" class="danger" type="button">Delete event</button>
             </div>
-            <div id="entry-list" class="entry-list"></div>
-          </div>
+          </form>
 
-          <div class="panel">
-            <form id="event-form" class="entry-form">
-              <h2>Event details</h2>
-              <div class="form-grid">
-                <label>Slug *<input name="slug" required /></label>
-                <label>Event name *<input name="name" required /></label>
-                <label>Category *<select name="category" required>
-                  <option>Hackathons</option><option>Coding competitions</option>
-                  <option>Technical events</option><option>Workshops</option>
-                  <option>Seminars</option><option>Internal build sessions</option>
-                </select></label>
-                <label>Status *<select name="status" required>
-                  <option>Planning</option><option>Upcoming</option>
-                  <option>Registration Open</option><option>Completed</option>
-                  <option>Participated</option>
-                </select></label>
-                <label>Organiser<input name="organiser" /></label>
-                <label>Location / online status<input name="location" /></label>
-                <label>Event date<input name="date" type="date" /></label>
-                <label>Event time<input name="time" type="time" /></label>
-                <label>Registration deadline<input name="deadline" type="date" /></label>
-                <label>Deadline time<input name="deadlineTime" type="time" /></label>
-                <label>Participation status<input name="participationStatus" placeholder="Not confirmed" /></label>
-                <label>Official registration URL<input name="registrationUrl" type="url" placeholder="https://" /></label>
-                <label>Team leader<input name="teamLeader" placeholder="Name or to be confirmed" /></label>
-                <label>Team members<input name="teamMembers" placeholder="Comma-separated names" /></label>
-                <label class="full">Status detail<textarea name="statusDetail"></textarea></label>
-                <label class="full">Event details<textarea name="detail"></textarea></label>
-                <label>Created at<input name="createdAt" type="datetime-local" /></label>
-                <label>Updated at<input name="updatedAt" type="datetime-local" /></label>
-              </div>
-              <div class="row">
-                <button class="primary" type="submit">Save event</button>
-                <button id="delete-event" class="danger" type="button">Delete event</button>
-              </div>
-            </form>
-
-            <form id="project-form" class="entry-form" hidden>
-              <h2>Project details</h2>
-              <div class="form-grid">
-                <label>Slug *<input name="slug" required /></label>
-                <label>Project name *<input name="name" required /></label>
-                <label>Category *<select name="category" required>
-                  <option>Artificial Intelligence</option><option>Machine Learning</option>
-                  <option>Web Development</option><option>Electronics & IoT</option>
-                  <option>Research</option><option>Innovation</option>
-                </select></label>
-                <label>Status *<select name="status" required>
-                  <option>Planning</option><option>In progress</option>
-                  <option>Completed</option><option>Paused</option>
-                  <option>Founder/team project showcase</option>
-                </select></label>
-                <label>Team leader<input name="teamLeader" placeholder="Name or to be confirmed" /></label>
-                <label>Team members<input name="teamMembers" placeholder="Comma-separated names" /></label>
-                <label>Start date<input name="startDate" type="date" /></label>
-                <label>End date<input name="endDate" type="date" /></label>
-                <label>Live demo URL<input name="liveUrl" type="url" placeholder="https://" /></label>
-                <label>GitHub URL<input name="githubUrl" type="url" placeholder="https://" /></label>
-                <label class="full">Short summary<textarea name="summary"></textarea></label>
-                <label class="full">Problem being solved<textarea name="problem"></textarea></label>
-                <label class="full">Technologies<input name="technologies" placeholder="Comma-separated technologies" /></label>
-                <label class="full">Detailed description<textarea name="detail"></textarea></label>
-                <label>Created at<input name="createdAt" type="datetime-local" /></label>
-                <label>Updated at<input name="updatedAt" type="datetime-local" /></label>
-              </div>
-              <div class="row">
-                <button class="primary" type="submit">Save project</button>
-                <button id="delete-project" class="danger" type="button">Delete project</button>
-              </div>
-            </form>
-
-            <form id="team-form" class="entry-form" hidden>
-              <h2>Team member details</h2>
-              <div class="form-grid">
-                <label>Member slug *<input name="slug" required /></label>
-                <label>Full name *<input name="name" required /></label>
-                <label>Member ID<input name="memberId" placeholder="Example: suryansh" /></label>
-                <label>Role<input name="role" /></label>
-                <label>Email<input name="email" type="email" /></label>
-                <label>Phone<input name="phone" type="tel" /></label>
-                <label>Portfolio / GitHub URL<input name="portfolioUrl" type="url" placeholder="https://" /></label>
-                <label>LinkedIn URL<input name="linkedinUrl" type="url" placeholder="https://" /></label>
-                <label>Instagram URL<input name="instagramUrl" type="url" placeholder="https://" /></label>
-                <label class="full">Technical interests<textarea name="interests"></textarea></label>
-                <label class="full">Biography<textarea name="bio"></textarea></label>
-                <label class="checkbox full"><input name="isTeamLeader" type="checkbox" /> Team leader</label>
-                <label>Created at<input name="createdAt" type="datetime-local" /></label>
-                <label>Updated at<input name="updatedAt" type="datetime-local" /></label>
-              </div>
-              <div class="row">
-                <button class="primary" type="submit">Save team member</button>
-                <button id="delete-team" class="danger" type="button">Delete member</button>
-              </div>
-            </form>
-            <div id="application-panel" hidden>
-              <h2>Membership applications</h2>
-              <p class="note">
-                Applicant information is private. Only configured founding
-                members can view this list.
-              </p>
-              <label for="application-details">Selected application</label>
-              <textarea id="application-details" readonly spellcheck="false"></textarea>
+          <form id="project-form" class="entry-form" hidden>
+            <h2>Project details</h2>
+            <div class="form-grid">
+              <label>Slug *<input name="slug" required /></label>
+              <label>Project name *<input name="name" required /></label>
+              <label>Category *<select name="category" required>
+                <option>Artificial Intelligence</option><option>Machine Learning</option>
+                <option>Web Development</option><option>Electronics & IoT</option>
+                <option>Research</option><option>Innovation</option>
+              </select></label>
+              <label>Status *<select name="status" required>
+                <option>Planning</option><option>In progress</option>
+                <option>Completed</option><option>Paused</option>
+                <option>Founder/team project showcase</option>
+              </select></label>
+              <label>Team leader<input name="teamLeader" /></label>
+              <label>Team members<input name="teamMembers" placeholder="Comma-separated names" /></label>
+              <label>Start date<input name="startDate" type="date" /></label>
+              <label>End date<input name="endDate" type="date" /></label>
+              <label>Live demo URL<input name="liveUrl" type="url" /></label>
+              <label>GitHub URL<input name="githubUrl" type="url" /></label>
+              <label class="full">Short summary<textarea name="summary"></textarea></label>
+              <label class="full">Problem being solved<textarea name="problem"></textarea></label>
+              <label class="full">Technologies<input name="technologies" placeholder="Comma-separated technologies" /></label>
+              <label class="full">Detailed description<textarea name="detail"></textarea></label>
+              <label>Created at<input name="createdAt" type="datetime-local" /></label>
+              <label>Updated at<input name="updatedAt" type="datetime-local" /></label>
             </div>
-            <div id="status" class="status" role="status" aria-live="polite"></div>
+            <div class="row">
+              <button class="primary" type="submit">Save project</button>
+              <button id="delete-project" class="danger" type="button">Delete project</button>
+            </div>
+          </form>
+
+          <form id="team-form" class="entry-form" hidden>
+            <h2>Team member details</h2>
+            <div class="form-grid">
+              <label>Member slug *<input name="slug" required /></label>
+              <label>Full name *<input name="name" required /></label>
+              <label>Member ID<input name="memberId" /></label>
+              <label>Role<input name="role" /></label>
+              <label>Email<input name="email" type="email" /></label>
+              <label>Phone<input name="phone" type="tel" /></label>
+              <label>Portfolio / GitHub URL<input name="portfolioUrl" type="url" /></label>
+              <label>LinkedIn URL<input name="linkedinUrl" type="url" /></label>
+              <label>Instagram URL<input name="instagramUrl" type="url" /></label>
+              <label class="full">Technical interests<textarea name="interests"></textarea></label>
+              <label class="full">Biography<textarea name="bio"></textarea></label>
+              <label class="checkbox full"><input name="isTeamLeader" type="checkbox" /> Team leader</label>
+              <label>Created at<input name="createdAt" type="datetime-local" /></label>
+              <label>Updated at<input name="updatedAt" type="datetime-local" /></label>
+            </div>
+            <div class="row">
+              <button class="primary" type="submit">Save team member</button>
+              <button id="delete-team" class="danger" type="button">Delete member</button>
+            </div>
+          </form>
+
+          <div id="application-panel" hidden>
+            <h2>Membership applications</h2>
+            <p class="note">Applicant information is private and visible only to founding members.</p>
+            <label for="application-details">Selected application</label>
+            <textarea id="application-details" readonly spellcheck="false"></textarea>
           </div>
-        </section>
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </div>
       </section>
     </main>
     <script type="module" src="/admin.js"></script>

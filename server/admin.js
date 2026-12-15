@@ -1,7 +1,3 @@
-const loginPanel = document.querySelector("#login-panel");
-const loginForm = document.querySelector("#login-form");
-const loginStatus = document.querySelector("#login-status");
-const adminContent = document.querySelector("#admin-content");
 const signedInAs = document.querySelector("#signed-in-as");
 const entryList = document.querySelector("#entry-list");
 const applicationPanel = document.querySelector("#application-panel");
@@ -21,58 +17,21 @@ let selectedEntry = null;
 
 const templates = {
   events: {
-    slug: "new-event",
-    name: "New event",
-    category: "Hackathons",
-    status: "Planning",
-    organiser: "",
-    location: "",
-    date: "",
-    time: "",
-    deadline: "",
-    deadlineTime: "",
-    participationStatus: "Not confirmed",
-    registrationUrl: "",
-    teamLeader: "",
-    teamMembers: [],
-    statusDetail: "",
-    detail: "",
-    createdAt: "",
-    updatedAt: "",
+    slug: "new-event", name: "New event", category: "Hackathons", status: "Planning",
+    organiser: "", location: "", date: "", time: "", deadline: "", deadlineTime: "",
+    participationStatus: "Not confirmed", registrationUrl: "", teamLeader: "",
+    teamMembers: [], statusDetail: "", detail: "", createdAt: "", updatedAt: "",
   },
   projects: {
-    slug: "new-project",
-    name: "New project",
-    category: "Innovation",
-    status: "Planning",
-    teamLeader: "",
-    teamMembers: [],
-    startDate: "",
-    endDate: "",
-    liveUrl: "",
-    githubUrl: "",
-    summary: "",
-    problem: "",
-    technologies: [],
-    detail: "",
-    createdAt: "",
-    updatedAt: "",
+    slug: "new-project", name: "New project", category: "Innovation", status: "Planning",
+    teamLeader: "", teamMembers: [], startDate: "", endDate: "", liveUrl: "",
+    githubUrl: "", summary: "", problem: "", technologies: [], detail: "",
+    createdAt: "", updatedAt: "",
   },
   team: {
-    slug: "new-member",
-    name: "New member",
-    memberId: "",
-    role: "",
-    email: "",
-    phone: "",
-    portfolioUrl: "",
-    linkedinUrl: "",
-    instagramUrl: "",
-    interests: "",
-    bio: "",
-    isTeamLeader: false,
-    createdAt: "",
-    updatedAt: "",
+    slug: "new-member", name: "New member", memberId: "", role: "", email: "",
+    phone: "", portfolioUrl: "", linkedinUrl: "", instagramUrl: "", interests: "",
+    bio: "", isTeamLeader: false, createdAt: "", updatedAt: "",
   },
 };
 
@@ -92,6 +51,7 @@ async function api(path, options = {}) {
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 401) window.location.assign("/admin/login");
     throw new Error(body.error || `Request failed (${response.status}).`);
   }
   return body;
@@ -106,10 +66,7 @@ function listValue(value) {
 }
 
 function splitList(value) {
-  return value
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
+  return value.split(",").map((item) => item.trim()).filter(Boolean);
 }
 
 function toLocalDateTime(value) {
@@ -130,14 +87,10 @@ function populateForm(entry) {
     createdAt: toLocalDateTime(data.createdAt),
     updatedAt: toLocalDateTime(data.updatedAt),
   };
-
   [...form.elements].forEach((element) => {
     if (!element.name) return;
-    if (element.type === "checkbox") {
-      element.checked = Boolean(values[element.name]);
-    } else {
-      element.value = values[element.name] ?? "";
-    }
+    if (element.type === "checkbox") element.checked = Boolean(values[element.name]);
+    else element.value = values[element.name] ?? "";
   });
 }
 
@@ -146,45 +99,14 @@ function formData() {
   const data = {};
   [...form.elements].forEach((element) => {
     if (!element.name) return;
-    if (element.type === "checkbox") {
-      data[element.name] = element.checked;
-    } else {
-      data[element.name] = element.value.trim();
-    }
+    data[element.name] = element.type === "checkbox" ? element.checked : element.value.trim();
   });
-
-  if (collection === "events" || collection === "projects") {
-    data.teamMembers = splitList(data.teamMembers);
-  }
-  if (collection === "projects") {
-    data.technologies = splitList(data.technologies);
-  }
-
+  if (collection === "events" || collection === "projects") data.teamMembers = splitList(data.teamMembers);
+  if (collection === "projects") data.technologies = splitList(data.technologies);
   const now = new Date().toISOString();
   data.updatedAt = now;
-  data.createdAt =
-    selectedSlug && selectedEntry?.createdAt
-      ? selectedEntry.createdAt
-      : now;
-
+  data.createdAt = selectedSlug && selectedEntry?.createdAt ? selectedEntry.createdAt : now;
   return data;
-}
-
-function showAdmin(user) {
-  loginPanel.hidden = true;
-  adminContent.hidden = false;
-  signedInAs.textContent = `Signed in as ${user.name} (${user.id})`;
-  loadEntries();
-}
-
-async function checkSession() {
-  try {
-    const user = await api("/api/auth/me");
-    showAdmin(user);
-  } catch {
-    loginPanel.hidden = false;
-    adminContent.hidden = true;
-  }
 }
 
 async function loadEntries() {
@@ -207,8 +129,7 @@ function renderEntries() {
   entries.forEach((entry) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent =
-      entry.name || entry.fullName || entry.slug || entry.id;
+    button.textContent = entry.name || entry.fullName || entry.slug || entry.id;
     button.addEventListener("click", () => {
       selectedSlug = entry.slug;
       selectedEntry = entry;
@@ -217,7 +138,7 @@ function renderEntries() {
       } else {
         populateForm(entry);
       }
-      setStatus(`Editing ${entry.slug}.`);
+      setStatus(`Editing ${entry.slug || entry.id}.`);
     });
     entryList.append(button);
   });
@@ -230,24 +151,20 @@ async function saveEntry(event) {
     form.reportValidity();
     return;
   }
-
   const entry = formData();
   try {
     if (selectedSlug) {
       await api(`/api/admin/${collection}/${encodeURIComponent(selectedSlug)}`, {
-        method: "PUT",
-        body: JSON.stringify(entry),
+        method: "PUT", body: JSON.stringify(entry),
       });
-      setStatus(`${entry.name || entry.slug} updated.`);
     } else {
       await api(`/api/admin/${collection}`, {
-        method: "POST",
-        body: JSON.stringify(entry),
+        method: "POST", body: JSON.stringify(entry),
       });
-      setStatus(`${entry.name || entry.slug} added.`);
     }
     selectedSlug = entry.slug;
     selectedEntry = entry;
+    setStatus(`${entry.name || entry.slug} saved.`);
     await loadEntries();
   } catch (error) {
     setStatus(error.message, true);
@@ -260,7 +177,6 @@ async function deleteEntry() {
     return;
   }
   if (!window.confirm(`Delete ${selectedSlug}?`)) return;
-
   try {
     await api(`/api/admin/${collection}/${encodeURIComponent(selectedSlug)}`, {
       method: "DELETE",
@@ -275,35 +191,9 @@ async function deleteEntry() {
   }
 }
 
-loginForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  loginStatus.textContent = "Signing in…";
-  loginStatus.classList.remove("error");
-
-  try {
-    const user = await api("/api/auth/login", {
-      method: "POST",
-      body: JSON.stringify({
-        login: loginForm.login.value,
-        password: loginForm.password.value,
-      }),
-    });
-    loginForm.reset();
-    showAdmin(user);
-  } catch (error) {
-    loginStatus.textContent = error.message;
-    loginStatus.classList.add("error");
-  }
-});
-
 document.querySelector("#logout").addEventListener("click", async () => {
-  try {
-    await api("/api/auth/logout", { method: "POST" });
-  } finally {
-    loginPanel.hidden = false;
-    adminContent.hidden = true;
-    loginStatus.textContent = "Signed out.";
-  }
+  await api("/api/auth/logout", { method: "POST" });
+  window.location.assign("/admin/login");
 });
 
 document.querySelector("#refresh").addEventListener("click", loadEntries);
@@ -314,10 +204,7 @@ document.querySelector("#new-entry").addEventListener("click", () => {
   setStatus("New entry ready to edit.");
 });
 
-Object.values(forms).forEach((form) => {
-  form.addEventListener("submit", saveEntry);
-});
-
+Object.values(forms).forEach((form) => form.addEventListener("submit", saveEntry));
 document.querySelector("#delete-event").addEventListener("click", deleteEntry);
 document.querySelector("#delete-project").addEventListener("click", deleteEntry);
 document.querySelector("#delete-team").addEventListener("click", deleteEntry);
@@ -332,17 +219,24 @@ collectionButtons.forEach((button) => {
     const isApplications = collection === "applications";
     applicationPanel.hidden = !isApplications;
     document.querySelector("#new-entry").hidden = isApplications;
-    document.querySelector("#refresh").hidden = false;
     Object.values(forms).forEach((form) => {
       form.hidden = isApplications || form !== forms[collection];
     });
-    if (isApplications) {
-      applicationDetails.value = "";
-    } else {
-      populateForm();
-    }
+    if (isApplications) applicationDetails.value = "";
+    else populateForm();
     loadEntries();
   });
 });
 
-checkSession();
+async function initialize() {
+  try {
+    const user = await api("/api/auth/me");
+    signedInAs.textContent = `Signed in as ${user.name} (${user.id})`;
+    populateForm();
+    await loadEntries();
+  } catch {
+    window.location.assign("/admin/login");
+  }
+}
+
+initialize();

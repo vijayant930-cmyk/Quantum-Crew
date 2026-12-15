@@ -95,6 +95,12 @@ export default function Layout({ children }) {
               GITHUB ↗
             </a>
             <a
+              href="https://quantumcrew.in/admin/login"
+              rel="noopener noreferrer"
+            >
+              FOUNDER LOGIN ↗
+            </a>
+            <a
               href="https://www.instagram.com/quantumcrew.in"
               target="_blank"
               rel="noopener noreferrer"

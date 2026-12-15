@@ -67,7 +67,13 @@ npm run backend
 ```
 
 The backend listens on `http://localhost:3001` by default. Open
-`http://localhost:3001/admin` to manage content.
+`http://localhost:3001/admin/login` for the dedicated founding-member login.
+Successful login redirects to the protected `http://localhost:3001/admin`
+dashboard. Unauthenticated dashboard requests redirect back to the login page.
+
+The public website footer includes a direct `FOUNDER LOGIN` link to
+`https://quantumcrew.in/admin/login`, so founders can access the login page
+without running npm.
 
 The example cookie settings are for local HTTP. For a production HTTPS host,
 set `COOKIE_SECURE=true` and `COOKIE_SAMESITE=none`.
@@ -128,8 +134,9 @@ first application is submitted.
 
 ## Adding or updating content
 
-Sign in at `/admin`, select Events, Projects or Team members, then choose an
-existing entry or click New entry. The forms save timestamps automatically:
+Sign in at `/admin/login`, then use the protected `/admin` dashboard. Select
+Events, Projects, Team members or Applications. Choose an existing entry or
+click New entry. The forms save timestamps automatically:
 
 - `createdAt` is set when an entry is first added.
 - `updatedAt` is refreshed whenever an entry is saved.
