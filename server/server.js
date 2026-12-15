@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const dataPath = join(__dirname, "data.json");
+const applicationsPath = join(__dirname, "applications.json");
 const adminPath = join(__dirname, "admin.html");
 const adminScriptPath = join(__dirname, "admin.js");
 const distPath = join(rootDir, "dist");
@@ -85,6 +86,27 @@ async function writeData(data) {
   const temporaryPath = `${dataPath}.tmp`;
   await fs.writeFile(temporaryPath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
   await fs.rename(temporaryPath, dataPath);
+}
+
+async function readApplications() {
+  try {
+    const source = await fs.readFile(applicationsPath, "utf8");
+    return JSON.parse(source);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    await writeApplications([]);
+    return [];
+  }
+}
+
+async function writeApplications(applications) {
+  const temporaryPath = `${applicationsPath}.tmp`;
+  await fs.writeFile(
+    temporaryPath,
+    `${JSON.stringify(applications, null, 2)}\n`,
+    "utf8",
+  );
+  await fs.rename(temporaryPath, applicationsPath);
 }
 
 function requireCollection(request, response, next) {
@@ -188,6 +210,40 @@ function validateEntry(collection, entry) {
   return null;
 }
 
+function validateApplication(application) {
+  const requiredFields = [
+    "fullName",
+    "email",
+    "college",
+    "degree",
+    "academicYear",
+    "city",
+    "area",
+    "skills",
+    "why",
+    "contribute",
+  ];
+
+  if (!application || typeof application !== "object") {
+    return "Application data is required.";
+  }
+  for (const field of requiredFields) {
+    if (
+      typeof application[field] !== "string" ||
+      !application[field].trim()
+    ) {
+      return `The ${field} field is required.`;
+    }
+  }
+  if (application.privacyConsent !== true) {
+    return "Privacy consent is required.";
+  }
+  if (application.website) {
+    return "Submission rejected.";
+  }
+  return null;
+}
+
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok" });
 });
@@ -198,6 +254,41 @@ app.get("/api/content/:collection", requireCollection, async (request, response)
     response.json(data[request.params.collection]);
   } catch (error) {
     response.status(500).json({ error: "Unable to read content." });
+  }
+});
+
+app.post("/api/applications", async (request, response) => {
+  const error = validateApplication(request.body);
+  if (error) {
+    response.status(400).json({ error });
+    return;
+  }
+
+  try {
+    const applications = await readApplications();
+    const application = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      submittedAt: new Date().toISOString(),
+      ...request.body,
+      website: undefined,
+    };
+    applications.push(application);
+    await writeApplications(applications);
+    response.status(201).json({
+      status: "stored",
+      id: application.id,
+    });
+  } catch (writeError) {
+    response.status(500).json({ error: "Unable to store application." });
+  }
+});
+
+app.get("/api/admin/applications", requireAdmin, async (_request, response) => {
+  try {
+    const applications = await readApplications();
+    response.json(applications);
+  } catch (readError) {
+    response.status(500).json({ error: "Unable to read applications." });
   }
 });
 

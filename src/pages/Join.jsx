@@ -2,6 +2,7 @@ import { useState } from "react";
 import { divisions, faqs } from "../data";
 import { PageHero, Reveal, SectionHeading } from "../components/Ui";
 
+const apiUrl = import.meta.env.VITE_CONTENT_API_URL?.trim().replace(/\/+$/, "");
 const formEndpoint = import.meta.env.VITE_MEMBERSHIP_FORM_ENDPOINT?.trim();
 
 export default function Join() {
@@ -20,7 +21,7 @@ export default function Join() {
       return;
     }
 
-    if (!formEndpoint) {
+    if (!apiUrl && !formEndpoint) {
       setStatus({
         type: "error",
         message:
@@ -32,21 +33,47 @@ export default function Join() {
     setStatus({ type: "submitting", message: "Submitting your interest…" });
 
     try {
-      const response = await fetch(formEndpoint, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
-      });
+      const response = await fetch(
+        apiUrl ? `${apiUrl}/api/applications` : formEndpoint,
+        {
+          method: "POST",
+          headers: apiUrl
+            ? { "Content-Type": "application/json", Accept: "application/json" }
+            : { Accept: "application/json" },
+          body: apiUrl
+            ? JSON.stringify({
+                fullName: form.fullName.value.trim(),
+                email: form.email.value.trim(),
+                phone: form.phone.value.trim(),
+                college: form.college.value.trim(),
+                degree: form.degree.value.trim(),
+                academicYear: form.academicYear.value,
+                city: form.city.value.trim(),
+                area: form.area.value,
+                skills: form.skills.value.trim(),
+                portfolio: form.portfolio.value.trim(),
+                linkedin: form.linkedin.value.trim(),
+                why: form.why.value.trim(),
+                contribute: form.contribute.value.trim(),
+                privacyConsent: form.privacyConsent.checked,
+                website: form.website.value,
+              })
+            : new FormData(form),
+        },
+      );
 
       if (!response.ok) {
         throw new Error(`Submission failed with status ${response.status}`);
       }
 
+      const body = await response.json().catch(() => ({}));
       form.reset();
       setStatus({
         type: "success",
         message:
-          "Your interest was submitted to the configured form backend.",
+          body.status === "stored"
+            ? "Your interest was received and stored."
+            : "Your interest was submitted to the configured form backend.",
       });
     } catch (error) {
       setStatus({
@@ -209,6 +236,10 @@ export default function Join() {
                 What would you like to contribute? *
                 <textarea name="contribute" required rows="4" />
               </label>
+              <label className="honeypot" aria-hidden="true">
+                Website
+                <input name="website" type="text" tabIndex="-1" autoComplete="off" />
+              </label>
             </div>
             <label className="privacy-check">
               <input name="privacyConsent" type="checkbox" required />
@@ -218,9 +249,9 @@ export default function Join() {
               </span>
             </label>
             <p className="privacy-note">
-              Privacy: applicant information is sent only to the configured
-              backend. Until a backend is configured, no application data is
-              stored by this website. Do not submit confidential information.
+              Privacy: applicant information is sent to the configured backend
+              for review. Do not submit confidential information. Applications
+              are used only for Quantum Crew membership review and follow-up.
             </p>
             <button
               className="primary-button"

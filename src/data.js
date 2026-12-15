@@ -199,6 +199,7 @@ export const team = [
     interests: "Technical interests to be confirmed",
     bio: "Founding team member. A biography will be added when confirmed.",
     isTeamLeader: false,
+    instagramUrl: "https://www.instagram.com/suryansh1_0",
   },
   {
     name: "Govind",
@@ -206,6 +207,7 @@ export const team = [
     interests: "Technical interests to be confirmed",
     bio: "Founding team member. A biography will be added when confirmed.",
     isTeamLeader: false,
+    instagramUrl: "https://www.instagram.com/govinndd_18",
   },
   {
     name: "Vijayant Singh",
@@ -213,6 +215,7 @@ export const team = [
     interests: "Technical interests to be confirmed",
     bio: "Founding team member. A biography will be added when confirmed.",
     isTeamLeader: false,
+    instagramUrl: "https://www.instagram.com/vijayanttt_29",
   },
   {
     name: "Sumit Mishra",
@@ -220,6 +223,7 @@ export const team = [
     interests: "Technical interests to be confirmed",
     bio: "Founding team member. A biography will be added when confirmed.",
     isTeamLeader: false,
+    instagramUrl: "https://www.instagram.com/__sumit_mishra___",
   },
 ];
 

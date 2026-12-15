@@ -94,6 +94,13 @@ export default function Layout({ children }) {
             >
               GITHUB ↗
             </a>
+            <a
+              href="https://www.instagram.com/quantumcrew.in"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              INSTAGRAM ↗
+            </a>
           </div>
         </div>
       </footer>

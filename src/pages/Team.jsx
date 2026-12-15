@@ -34,9 +34,20 @@ export default function Team() {
               )}
               <p>{member.interests}</p>
               <p>{member.bio}</p>
-              <span className="profile-placeholder">
-                Social profile — to be added
-              </span>
+              {member.instagramUrl ? (
+                <a
+                  className="profile-placeholder"
+                  href={member.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram ↗
+                </a>
+              ) : (
+                <span className="profile-placeholder">
+                  Instagram — to be added
+                </span>
+              )}
             </Reveal>
           ))}
         </div>

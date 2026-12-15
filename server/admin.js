@@ -4,6 +4,8 @@ const loginStatus = document.querySelector("#login-status");
 const adminContent = document.querySelector("#admin-content");
 const signedInAs = document.querySelector("#signed-in-as");
 const entryList = document.querySelector("#entry-list");
+const applicationPanel = document.querySelector("#application-panel");
+const applicationDetails = document.querySelector("#application-details");
 const status = document.querySelector("#status");
 const collectionButtons = [...document.querySelectorAll("[data-collection]")];
 const forms = {
@@ -65,6 +67,7 @@ const templates = {
     phone: "",
     portfolioUrl: "",
     linkedinUrl: "",
+    instagramUrl: "",
     interests: "",
     bio: "",
     isTeamLeader: false,
@@ -187,7 +190,11 @@ async function checkSession() {
 async function loadEntries() {
   setStatus("Loading…");
   try {
-    entries = await api(`/api/content/${collection}`);
+    entries = await api(
+      collection === "applications"
+        ? "/api/admin/applications"
+        : `/api/content/${collection}`,
+    );
     renderEntries();
     setStatus(`${entries.length} ${collection} loaded.`);
   } catch (error) {
@@ -200,11 +207,16 @@ function renderEntries() {
   entries.forEach((entry) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = entry.name || entry.slug;
+    button.textContent =
+      entry.name || entry.fullName || entry.slug || entry.id;
     button.addEventListener("click", () => {
       selectedSlug = entry.slug;
       selectedEntry = entry;
-      populateForm(entry);
+      if (collection === "applications") {
+        applicationDetails.value = JSON.stringify(entry, null, 2);
+      } else {
+        populateForm(entry);
+      }
       setStatus(`Editing ${entry.slug}.`);
     });
     entryList.append(button);
@@ -317,10 +329,18 @@ collectionButtons.forEach((button) => {
     selectedEntry = null;
     collectionButtons.forEach((item) => item.classList.remove("active"));
     button.classList.add("active");
+    const isApplications = collection === "applications";
+    applicationPanel.hidden = !isApplications;
+    document.querySelector("#new-entry").hidden = isApplications;
+    document.querySelector("#refresh").hidden = false;
     Object.values(forms).forEach((form) => {
-      form.hidden = form !== forms[collection];
+      form.hidden = isApplications || form !== forms[collection];
     });
-    populateForm();
+    if (isApplications) {
+      applicationDetails.value = "";
+    } else {
+      populateForm();
+    }
     loadEntries();
   });
 });

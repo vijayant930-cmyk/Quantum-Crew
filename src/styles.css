@@ -579,6 +579,23 @@ a {
   color: #71807a;
 }
 
+a.profile-placeholder {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+a.profile-placeholder:hover {
+  color: var(--text);
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .join-banner {
   margin-top: 110px;
   margin-bottom: 110px;

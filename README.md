@@ -113,9 +113,18 @@ The collection must be `projects`, `events`, or `team`.
 
 Authentication endpoints:
 
-- `POST /api/auth/login` with `email` and `password`
+- `POST /api/auth/login` with `login` (member ID or email) and `password`
 - `GET /api/auth/me`
 - `POST /api/auth/logout`
+
+Membership applications:
+
+- `POST /api/applications` — public Join page submission
+- `GET /api/admin/applications` — founding-member-only application list
+
+Applications are stored in `server/applications.json`, which is ignored by Git
+so applicant data is never committed. The backend creates the file when the
+first application is submitted.
 
 ## Adding or updating content
 
@@ -187,18 +196,19 @@ The proposed future structure is separate from confirmed appointments.
 
 ## Connect the membership form backend
 
-The form intentionally does not pretend to store applications. It only reports
-success after a configured endpoint accepts the submission.
+The Join page uses `VITE_CONTENT_API_URL` when configured and posts to
+`/api/applications`. The backend stores the application in
+`server/applications.json` and reports success only after the write succeeds.
 
-For Formspree or another JSON-compatible provider:
+For a separate Formspree or JSON-compatible provider:
 
 1. Copy `.env.example` to `.env.local`.
 2. Set `VITE_MEMBERSHIP_FORM_ENDPOINT` to the provider endpoint.
 3. Restart the development server or rebuild.
 
-If the variable is absent, the form remains usable for validation but displays a
-clear "backend not configured" error and does not claim that information was
-stored.
+If neither backend URL is configured, the form remains usable for validation
+but displays a clear "backend not configured" error and does not claim that
+information was stored.
 
 Never commit a private credential or secret. Public form endpoints are
 configuration values, but provider-specific security rules should still be

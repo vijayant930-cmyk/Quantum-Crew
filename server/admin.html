@@ -95,6 +95,7 @@
           <button data-collection="events" class="active" type="button">Events</button>
           <button data-collection="projects" type="button">Projects</button>
           <button data-collection="team" type="button">Team members</button>
+          <button data-collection="applications" type="button">Applications</button>
         </div>
 
         <section class="layout">
@@ -188,6 +189,7 @@
                 <label>Phone<input name="phone" type="tel" /></label>
                 <label>Portfolio / GitHub URL<input name="portfolioUrl" type="url" placeholder="https://" /></label>
                 <label>LinkedIn URL<input name="linkedinUrl" type="url" placeholder="https://" /></label>
+                <label>Instagram URL<input name="instagramUrl" type="url" placeholder="https://" /></label>
                 <label class="full">Technical interests<textarea name="interests"></textarea></label>
                 <label class="full">Biography<textarea name="bio"></textarea></label>
                 <label class="checkbox full"><input name="isTeamLeader" type="checkbox" /> Team leader</label>
@@ -199,6 +201,15 @@
                 <button id="delete-team" class="danger" type="button">Delete member</button>
               </div>
             </form>
+            <div id="application-panel" hidden>
+              <h2>Membership applications</h2>
+              <p class="note">
+                Applicant information is private. Only configured founding
+                members can view this list.
+              </p>
+              <label for="application-details">Selected application</label>
+              <textarea id="application-details" readonly spellcheck="false"></textarea>
+            </div>
             <div id="status" class="status" role="status" aria-live="polite"></div>
           </div>
         </section>
