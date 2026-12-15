@@ -6,6 +6,8 @@ technology collective.
 ## Architecture
 
 - `src/App.jsx` — HashRouter routes and route-specific metadata.
+- `src/index.html` — Vite source entry; the workflow builds this into
+  `dist/index.html`.
 - `src/components/Layout.jsx` — sticky navigation, mobile menu and footer.
 - `src/components/Ui.jsx` — reusable page hero, section heading and reveal
   components.
