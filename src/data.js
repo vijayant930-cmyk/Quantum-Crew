@@ -1,0 +1,251 @@
+export const divisions = [
+  {
+    id: "labs",
+    number: "01",
+    name: "Quantum Labs",
+    label: "Research & development",
+    description:
+      "Research, development and technical experimentation for students who want to turn questions into prototypes.",
+    objectives: [
+      "Explore emerging technologies through structured experiments.",
+      "Build prototypes that make abstract ideas tangible.",
+      "Document assumptions, outcomes and lessons honestly.",
+    ],
+    activities: [
+      "Technical research",
+      "AI/ML exploration",
+      "Software and electronics prototyping",
+      "Build reviews",
+    ],
+    skills: [
+      "Programming",
+      "Research and documentation",
+      "AI/ML",
+      "Electronics",
+      "Product design",
+    ],
+    contribute:
+      "Contribute an idea, join an experiment, help test a prototype or document a technical learning.",
+  },
+  {
+    id: "compete",
+    number: "02",
+    name: "Quantum Compete",
+    label: "Hackathons & challenges",
+    description:
+      "A programme for hackathons, coding competitions and innovation challenges that reward clear thinking and teamwork.",
+    objectives: [
+      "Prepare for technical competitions with discipline.",
+      "Practice fast, collaborative problem solving.",
+      "Learn to communicate technical decisions under constraints.",
+    ],
+    activities: [
+      "Hackathon preparation",
+      "Coding challenges",
+      "Innovation challenges",
+      "Team retrospectives",
+    ],
+    skills: [
+      "Problem solving",
+      "Team collaboration",
+      "Rapid prototyping",
+      "Presentation",
+      "Domain-specific technical skills",
+    ],
+    contribute:
+      "Join a team, contribute domain knowledge, help prepare a submission or organise a practice session.",
+  },
+  {
+    id: "community",
+    number: "03",
+    name: "Quantum Community",
+    label: "Learning & collaboration",
+    description:
+      "Peer learning, workshops and technical discussions designed to make knowledge easier to share.",
+    objectives: [
+      "Create welcoming spaces for technical learning.",
+      "Help members teach what they know and ask what they do not.",
+      "Build a culture of mentorship and constructive feedback.",
+    ],
+    activities: [
+      "Workshops",
+      "Peer-learning sessions",
+      "Technical discussions",
+      "Mentorship circles",
+    ],
+    skills: [
+      "Teaching",
+      "Communication",
+      "Community facilitation",
+      "Mentorship",
+      "Event coordination",
+    ],
+    contribute:
+      "Lead a workshop, mentor a peer, facilitate a discussion or help organise a learning session.",
+  },
+];
+
+export const projects = [
+  {
+    slug: "ecovort",
+    name: "EcoVort",
+    category: "Web Development",
+    status: "Founder/team project showcase",
+    summary:
+      "A local-market online store concept created to explore a digital marketplace experience.",
+    problem:
+      "Explore how a local-market storefront could present products and support a straightforward online shopping journey.",
+    technologies: ["To be confirmed by the project team"],
+    team: ["Founder/team project details to be confirmed"],
+    liveUrl: "https://ecovort.netlify.app/",
+    githubUrl: null,
+    detail:
+      "EcoVort is presented here as a founder/team project showcase. It has not been designated as an official Quantum Crew project unless the team formally adopts it.",
+  },
+  {
+    slug: "air-quality-transit-tracker",
+    name: "Air Quality Transit Tracker",
+    category: "Research",
+    status: "Founder/team project showcase",
+    summary:
+      "A project repository exploring air-quality information in the context of transit.",
+    problem:
+      "Explore how transit-related air-quality data could be presented and interpreted.",
+    technologies: ["To be confirmed by the project team"],
+    team: ["Founder/team project details to be confirmed"],
+    liveUrl: null,
+    githubUrl:
+      "https://github.com/SumitMishra77285/air-quality-transit-tracker",
+    detail:
+      "This repository is included as a founder/team project showcase. The project status, technologies and contributor list should be confirmed directly with the project team before being described as an official Quantum Crew initiative.",
+  },
+];
+
+export const events = [
+  {
+    slug: "iit-kanpur-hackathon",
+    name: "IIT Kanpur Hackathon",
+    category: "Hackathons",
+    organiser: "Opportunity identified by a founding team member",
+    location: "Location and format to be verified",
+    date: "Date to be confirmed",
+    deadline: "Registration deadline to be confirmed",
+    status: "Planning",
+    statusDetail:
+      "The current edition, official registration link and dates have not yet been verified.",
+    detail:
+      "This entry is an opportunity pipeline item. It should not be published as an upcoming Quantum Crew event until the current edition and official details are verified.",
+  },
+  {
+    slug: "national-hackathons",
+    name: "National-level hackathons",
+    category: "Hackathons",
+    organiser: "Opportunity pipeline",
+    location: "To be confirmed",
+    date: "Dates to be confirmed",
+    deadline: "Deadlines to be confirmed",
+    status: "Planning",
+    statusDetail:
+      "A broad pipeline for future opportunities; no specific event is confirmed.",
+    detail:
+      "National-level hackathons are being kept as a planning category rather than a claim of participation or selection.",
+  },
+  {
+    slug: "quantum-crew-workshops",
+    name: "Quantum Crew workshops & build sessions",
+    category: "Workshops",
+    organiser: "Quantum Crew — planned internal activity",
+    location: "To be confirmed",
+    date: "Schedule to be confirmed",
+    deadline: "Not applicable",
+    status: "Planning",
+    statusDetail:
+      "Planned internal learning and build activities; no dates are confirmed.",
+    detail:
+      "These sessions will be announced only when the team confirms a topic, facilitator, date and location.",
+  },
+];
+
+export const team = [
+  {
+    name: "Suryansh",
+    role: "Role to be confirmed",
+    interests: "Technical interests to be confirmed",
+    bio: "Founding team member. A biography will be added when confirmed.",
+  },
+  {
+    name: "Govind",
+    role: "Role to be confirmed",
+    interests: "Technical interests to be confirmed",
+    bio: "Founding team member. A biography will be added when confirmed.",
+  },
+  {
+    name: "Vijayant Singh",
+    role: "Role to be confirmed",
+    interests: "Technical interests to be confirmed",
+    bio: "Founding team member. A biography will be added when confirmed.",
+  },
+  {
+    name: "Sumit Mishra",
+    role: "Role to be confirmed",
+    interests: "Technical interests to be confirmed",
+    bio: "Founding team member. A biography will be added when confirmed.",
+  },
+];
+
+export const futureStructure = [
+  "Executive leadership",
+  "Technology & R&D",
+  "Competitions & Hackathons",
+  "Projects & Innovation",
+  "Finance & Sponsorship",
+  "Marketing & Media",
+  "Community & Human Resources",
+  "Events & Operations",
+];
+
+export const principles = [
+  {
+    number: "01",
+    title: "Stay curious",
+    text: "Ask better questions, explore beyond familiar boundaries and keep learning.",
+  },
+  {
+    number: "02",
+    title: "Build with purpose",
+    text: "Choose real problems, test assumptions honestly and value useful outcomes.",
+  },
+  {
+    number: "03",
+    title: "Grow together",
+    text: "Share knowledge, respect different strengths and make room for new voices.",
+  },
+  {
+    number: "04",
+    title: "Stay accountable",
+    text: "Be transparent about decisions, ownership and resources.",
+  },
+];
+
+export const faqs = [
+  {
+    question: "Who can express interest?",
+    answer:
+      "Students from different universities, colleges, branches and academic years may express interest.",
+  },
+  {
+    question: "Do I need advanced technical skills?",
+    answer:
+      "No. Curiosity and willingness to learn matter. You can contribute through technical, creative, organisational or community work.",
+  },
+  {
+    question: "Is this a confirmed university programme?",
+    answer:
+      "No. Quantum Crew is an independent, student-led collective and does not claim official university affiliation.",
+  },
+  {
+    question: "How will applications be handled?",
+    answer:
+      "The form is designed to send information to a configured backend. Until that backend is supplied, submissions are not stored.",
+  },
+];
