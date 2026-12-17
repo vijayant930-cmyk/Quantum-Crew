@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import {
   divisions,
   events as staticEvents,
+  founders,
   projects as staticProjects,
-  team as staticTeam,
 } from "../data";
 import { useContent } from "../content";
 import {
@@ -16,7 +16,6 @@ import {
 export default function Home() {
   const projects = useContent("projects", staticProjects);
   const events = useContent("events", staticEvents);
-  const team = useContent("team", staticTeam);
 
   return (
     <>
@@ -150,19 +149,47 @@ export default function Home() {
         <SectionHeading
           kicker="05 / FOUNDING TEAM"
           title="Four perspectives. "
-          accent="One shared start."
-          aside="The founding team is listed in the confirmed order. Roles and biographies remain to be formalised."
+          accent="One shared direction."
+          aside="Meet the four founders and learn about the leadership domains they guide."
         />
         <div className="team-grid compact">
-          {team.map((member, index) => (
-            <Reveal className="team-card" key={member.name}>
-              <span className="person-no">FOUNDER / 0{index + 1}</span>
-              <div className="avatar">{member.name.slice(0, 1)}</div>
-              <h3>{member.name}</h3>
-              <p>{member.role}</p>
+          {founders.map((founder, index) => (
+            <Reveal className="team-card founder-card" key={founder.slug}>
+              <Link
+                className="founder-card-link"
+                to={`/team/${founder.slug}`}
+                aria-label={`View ${founder.name}'s profile`}
+              >
+                {founder.portrait ? (
+                  <img
+                    className="avatar founder-card-portrait"
+                    src={founder.portrait}
+                    alt={founder.name}
+                  />
+                ) : (
+                  <div
+                    className="avatar founder-card-portrait portrait-placeholder"
+                    role="img"
+                    aria-label={`Portrait of ${founder.name} to be added`}
+                  >
+                    <span>{founder.name.slice(0, 1)}</span>
+                    <small>PORTRAIT TO BE ADDED</small>
+                  </div>
+                )}
+                <span className="person-no">FOUNDING MEMBER / 0{index + 1}</span>
+                <h3>{founder.name}</h3>
+                <span className="founder-designation">{founder.designation}</span>
+                <p>{founder.tagline}</p>
+                <span className="card-link">
+                  View Profile <span aria-hidden="true">↗</span>
+                </span>
+              </Link>
             </Reveal>
           ))}
         </div>
+        <Link className="text-link home-team-link" to="/team">
+          Meet the Founders' Council <span aria-hidden="true">↗</span>
+        </Link>
       </section>
 
       <section className="join-banner section-shell">

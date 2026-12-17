@@ -15,9 +15,12 @@ import ProjectDetail from "./pages/ProjectDetail";
 import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import Team from "./pages/Team";
+import FounderProfile from "./pages/FounderProfile";
 import Join from "./pages/Join";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
+import { founders } from "./data";
+import socialImageUrl from "../assets/qc-logo-1080.png";
 
 const metadata = {
   "/": [
@@ -42,7 +45,7 @@ const metadata = {
   ],
   "/team": [
     "Team — Quantum Crew",
-    "Meet the founding team and see the proposed future team structure.",
+    "Meet the four founders of Quantum Crew, their leadership roles and the founding council.",
   ],
   "/join": [
     "Join Us — Quantum Crew",
@@ -54,14 +57,23 @@ function RouteMeta() {
   const location = useLocation();
 
   useEffect(() => {
+    const founder = location.pathname.startsWith("/team/")
+      ? founders.find(
+          (item) => item.slug === location.pathname.slice("/team/".length),
+        )
+      : null;
     const basePath = location.pathname.startsWith("/projects/")
       ? "/projects"
       : location.pathname.startsWith("/events/")
         ? "/events"
         : location.pathname;
-    const [title, description] =
-      metadata[basePath] ||
-      ["Quantum Crew", "Independent, student-led technology collective."];
+    const [title, description] = founder
+      ? [
+          `${founder.name} — ${founder.designation} | Quantum Crew`,
+          `Meet ${founder.name}, ${founder.designation} at Quantum Crew. Explore their responsibilities, skills, projects and vision.`,
+        ]
+      : metadata[basePath] ||
+        ["Quantum Crew", "Independent, student-led technology collective."];
 
     document.title = title;
     document
@@ -73,6 +85,15 @@ function RouteMeta() {
     document
       .querySelector('meta[property="og:description"]')
       ?.setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute(
+        "content",
+        `${window.location.origin}/#${location.pathname}`,
+      );
+    document
+      .querySelector('meta[property="og:image"]')
+      ?.setAttribute("content", new URL(socialImageUrl, window.location.href).href);
   }, [location.pathname]);
 
   return null;
@@ -101,6 +122,7 @@ export default function App() {
           <Route path="/events" element={<Events />} />
           <Route path="/events/:slug" element={<EventDetail />} />
           <Route path="/team" element={<Team />} />
+          <Route path="/team/:slug" element={<FounderProfile />} />
           <Route path="/join" element={<Join />} />
           <Route path="/admin-login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminDashboard />} />

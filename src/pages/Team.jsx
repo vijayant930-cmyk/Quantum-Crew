@@ -1,53 +1,58 @@
-import { futureStructure, team as staticTeam } from "../data";
-import { useContent } from "../content";
+import { Link } from "react-router-dom";
+import { founders } from "../data";
 import { PageHero, Reveal, SectionHeading } from "../components/Ui";
 
 export default function Team() {
-  const team = useContent("team", staticTeam);
-
   return (
     <>
       <PageHero
         kicker="TEAM / FOUNDING CREW"
         title="The people "
-        accent="building the foundation."
-        description="The founding team is listed in the exact confirmed order. Roles, biographies and social profiles remain to be formalised."
+        accent="building what comes next."
+        description="Four founders, four leadership domains, and a shared responsibility for Quantum Crew's direction."
         index="QC / 006"
       />
 
       <section className="content-section section-shell">
         <SectionHeading
           kicker="01 / FOUNDERS"
-          title="Four perspectives. "
-          accent="One shared start."
-          aside="The following names are confirmed as the founding team. No official title has been assigned."
+          title="Leadership, "
+          accent="with intent."
+          aside="Meet the founding team. Open a profile for each founder's responsibilities, skills, projects and vision."
         />
         <div className="team-grid">
-          {team.map((member, index) => (
-            <Reveal className="team-card" key={member.name}>
-              <span className="person-no">FOUNDER / 0{index + 1}</span>
-              <div className="avatar">{member.name.slice(0, 1)}</div>
-              <h3>{member.name}</h3>
-              <span className="meta-label">{member.role}</span>
-              {member.isTeamLeader && (
-                <span className="status-badge">Team leader</span>
-              )}
-              <p>{member.interests}</p>
-              <p>{member.bio}</p>
-              {member.instagramUrl ? (
-                <a
-                  className="profile-placeholder"
-                  href={member.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Instagram ↗
-                </a>
-              ) : (
-                <span className="profile-placeholder">
-                  Instagram — to be added
+          {founders.map((founder, index) => (
+            <Reveal className="team-card founder-card" key={founder.slug}>
+              <Link
+                className="founder-card-link"
+                to={`/team/${founder.slug}`}
+                aria-label={`View ${founder.name}'s profile`}
+              >
+                {founder.portrait ? (
+                  <img
+                    className="avatar founder-card-portrait"
+                    src={founder.portrait}
+                    alt={founder.name}
+                  />
+                ) : (
+                  <div
+                    className="avatar founder-card-portrait portrait-placeholder"
+                    role="img"
+                    aria-label={`Portrait of ${founder.name} to be added`}
+                  >
+                    <span>{founder.name.slice(0, 1)}</span>
+                    <small>PORTRAIT TO BE ADDED</small>
+                  </div>
+                )}
+                <span className="person-no">FOUNDING MEMBER / 0{index + 1}</span>
+                <h3>{founder.name}</h3>
+                <span className="founder-designation">{founder.designation}</span>
+                <span className="founder-branch">{founder.academicBranch}</span>
+                <p>{founder.tagline}</p>
+                <span className="card-link">
+                  View Profile <span aria-hidden="true">↗</span>
                 </span>
-              )}
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -55,25 +60,57 @@ export default function Team() {
 
       <section className="content-section section-shell">
         <SectionHeading
-          kicker="02 / FUTURE STRUCTURE"
-          title="A proposed "
-          accent="team architecture."
-          aside="This structure is a plan, not a list of confirmed appointments."
+          kicker="02 / FOUNDERS' COUNCIL"
+          title="Shared governance. "
+          accent="Shared accountability."
+          aside="All four founders belong to the Founders' Council and have equal voting rights on major decisions."
         />
-        <Reveal className="future-grid">
-          {futureStructure.map((item, index) => (
-            <article key={item}>
-              <span>PROPOSED / 0{index + 1}</span>
-              <h3>{item}</h3>
+        <Reveal className="council-grid">
+          {founders.map((founder, index) => (
+            <article key={founder.slug}>
+              <span>COUNCIL MEMBER / 0{index + 1}</span>
+              <h3>{founder.name}</h3>
+              <p>{founder.designation}</p>
             </article>
           ))}
         </Reveal>
-        <Reveal className="honesty-callout">
-          <span>STATUS NOTE</span>
+        <Reveal className="honesty-callout council-rule">
+          <span>DECISION RULE</span>
           <p>
-            Proposed divisions and future appointments are not confirmed
-            positions. Roles will be announced only when formally agreed.
+            Each founder has an equal vote. Major decisions require at least
+            three of the four votes.
           </p>
+        </Reveal>
+      </section>
+
+      <section className="content-section section-shell">
+        <SectionHeading
+          kicker="03 / GROW WITH US"
+          title="Become part of "
+          accent="Quantum Crew."
+          aside="Bring your perspective to a growing, multidisciplinary student-led technology collective."
+        />
+        <Reveal className="category-list recruitment-areas">
+          {[
+            "Technology & Engineering",
+            "Research & Innovation",
+            "Projects & Development",
+            "Competitions & Hackathons",
+            "Marketing & Communications",
+            "Finance & Partnerships",
+            "Administration & Operations",
+          ].map((area) => (
+            <span key={area}>{area}</span>
+          ))}
+        </Reveal>
+        <Reveal className="recruitment-cta">
+          <p>
+            Interested in contributing? Tell us about your skills and the work
+            you want to explore.
+          </p>
+          <Link className="primary-button" to="/join">
+            Join Quantum Crew <span aria-hidden="true">↗</span>
+          </Link>
         </Reveal>
       </section>
     </>

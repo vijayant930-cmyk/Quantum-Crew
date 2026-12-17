@@ -227,6 +227,172 @@ export const team = [
   },
 ];
 
+export const founders = [
+  {
+    slug: "suryansh",
+    name: "Suryansh",
+    designation: "CRDO — Chief Research & Development Officer",
+    academicBranch: "CSE — Artificial Intelligence and Machine Learning",
+    tagline: "Driving research, innovation and technology development.",
+    introduction:
+      "A CSE — Artificial Intelligence and Machine Learning student leading research and development initiatives at Quantum Crew. His experience includes Python, C++, Django, web development and basic AI and ML knowledge.",
+    mission:
+      "Help Quantum Crew explore worthwhile research opportunities and turn promising concepts into carefully evaluated technical work.",
+    responsibilities: [
+      "Lead research and development initiatives and identify emerging technologies.",
+      "Develop project proposals, research roadmaps and experimental prototypes.",
+      "Coordinate selected research and technical project teams.",
+      "Explore publications, patents, collaborations and new project opportunities.",
+      "Collaborate with the CTO on technical feasibility and support hackathon teams with research and technical problem-solving.",
+    ],
+    skills: [
+      "Python",
+      "C++",
+      "Django",
+      "Web development",
+      "Basic AI and ML knowledge",
+      "Problem-solving",
+      "Teamwork",
+      "Leadership",
+      "Project development",
+      "Research and planning",
+    ],
+    projects: [
+      {
+        name: "Infotris",
+        description: "An independent AI/EdTech venture.",
+        contribution: "Specific contribution details have not been provided.",
+        ownership: "Independent project; not owned by Quantum Crew.",
+      },
+      {
+        name: "ReCircuit",
+        description: "Project experience associated with ReCircuit.",
+        contribution: "Specific contribution details have not been provided.",
+      },
+      {
+        name: "Pipeline",
+        description: "A project associated with Smart India Hackathon (SIH).",
+        contribution: "Specific contribution details have not been provided.",
+      },
+    ],
+    projectNote: null,
+    contributions:
+      "Leads research and innovation planning, coordinates selected technical project teams and evaluates opportunities with the CTO and hackathon teams.",
+    vision:
+      "Give research and innovation a clear direction, connecting emerging ideas with thoughtful experiments and collaborative technical work.",
+    portrait: null,
+    socialLinks: [
+      {
+        label: "Instagram",
+        url: "https://www.instagram.com/suryansh1_0",
+      },
+    ],
+  },
+  {
+    slug: "govind",
+    name: "Govind",
+    designation: "CEO & CTO",
+    academicBranch: "Electronics and Communication",
+    tagline: "Leading organisational vision and technological development.",
+    introduction:
+      "An Electronics and Communication student with experience developing approximately four to five hardware and software projects. At Quantum Crew, he brings organisational leadership together with technical architecture and engineering oversight.",
+    mission:
+      "Align Quantum Crew's technical direction with its organisational goals while representing the collective externally.",
+    responsibilities: [
+      "Overall organisational leadership and external representation.",
+      "Technical architecture and engineering standards.",
+      "Oversight of the software and hardware teams.",
+      "Coordination between organisational and technical goals.",
+    ],
+    skills: ["Hardware development", "Software development", "Leadership"],
+    projects: [],
+    projectNote:
+      "Approximately four to five hardware and software projects. Project names, descriptions and individual contributions are to be added when confirmed.",
+    contributions:
+      "Leads the organisation, provides technical direction and maintains alignment across engineering teams and organisational priorities.",
+    vision:
+      "Build a collaborative organisation where sound engineering and clear shared goals move forward together.",
+    portrait: null,
+    socialLinks: [
+      {
+        label: "Instagram",
+        url: "https://www.instagram.com/govinndd_18",
+      },
+    ],
+  },
+  {
+    slug: "vijayant-singh",
+    name: "Vijayant Singh",
+    designation: "General Secretary & Communications Lead",
+    academicBranch: "Computer Science and Engineering",
+    tagline:
+      "Building communication, administration and organisational coordination.",
+    introduction:
+      "A Computer Science and Engineering student serving as Quantum Crew's General Secretary and Communications Lead. His work focuses on the records, correspondence and coordination that keep the organisation aligned.",
+    mission:
+      "Help the team communicate clearly, maintain dependable records and coordinate its work responsibly.",
+    responsibilities: [
+      "Official records, documentation and membership records.",
+      "Internal and external communications and organisational correspondence.",
+      "Administrative coordination.",
+      "Social media announcements.",
+    ],
+    skills: ["Basic Python programming", "HTML", "CSS"],
+    projects: [],
+    projectNote:
+      "Project experience has not been provided yet. Add verified project details here when available.",
+    contributions:
+      "Supports Quantum Crew through documentation, membership administration, communications and coordination.",
+    vision:
+      "Make Quantum Crew's communication and administration clear, consistent and dependable.",
+    portrait: null,
+    socialLinks: [
+      {
+        label: "Instagram",
+        url: "https://www.instagram.com/vijayanttt_29",
+      },
+    ],
+  },
+  {
+    slug: "sumit-mishra",
+    name: "Sumit Mishra",
+    designation: "COO — Chief Operating Officer",
+    academicBranch: "Electronics and Communication Engineering",
+    tagline:
+      "Driving operational execution and organisational efficiency.",
+    introduction:
+      "An Electronics and Communication Engineering student focused on problem-solving, team coordination and the practical execution of Quantum Crew's work.",
+    mission:
+      "Help teams turn plans into coordinated, trackable work and keep day-to-day operations moving effectively.",
+    responsibilities: [
+      "Daily organisational operations and operational planning.",
+      "Team coordination and execution tracking.",
+      "Event and competition logistics.",
+      "Problem-solving and internal coordination.",
+    ],
+    skills: [
+      "Problem-solving",
+      "Decision-making",
+      "Basic hardware skills",
+      "Basic software development",
+    ],
+    projects: [],
+    projectNote:
+      "Project experience has not been provided yet. Add verified project details here when available.",
+    contributions:
+      "Coordinates operational work across teams, tracks execution and supports event and competition logistics.",
+    vision:
+      "Build an organisation where ideas are supported by reliable planning, coordination and follow-through.",
+    portrait: null,
+    socialLinks: [
+      {
+        label: "Instagram",
+        url: "https://www.instagram.com/__sumit_mishra___",
+      },
+    ],
+  },
+];
+
 export const futureStructure = [
   "Executive leadership",
   "Technology & R&D",

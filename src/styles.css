@@ -46,6 +46,12 @@ a {
   color: inherit;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
 .site-shell {
   min-height: 100vh;
   overflow: hidden;
@@ -571,6 +577,412 @@ a {
 
 .team-grid.compact .avatar {
   height: 110px;
+}
+
+.founder-card {
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.founder-card-link {
+  display: flex;
+  min-height: 100%;
+  padding: 22px;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.founder-card-portrait {
+  width: 100%;
+  height: 205px;
+  margin: 0 0 23px;
+}
+
+.portrait-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  background:
+    linear-gradient(rgba(66, 214, 194, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(66, 214, 194, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 50% 40%, #243c37, #111719 68%);
+  background-size: 30px 30px, 30px 30px, auto;
+}
+
+.portrait-placeholder > span {
+  color: var(--teal);
+  font-size: 56px;
+  font-weight: 600;
+}
+
+.portrait-placeholder small {
+  color: #80918b;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.founder-card .person-no {
+  color: var(--teal);
+}
+
+.founder-card h3 {
+  margin: 12px 0 7px;
+}
+
+.founder-designation {
+  color: #d3ddd8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.founder-branch {
+  display: block;
+  margin-top: 5px;
+  color: #84918c;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.founder-card p {
+  min-height: 66px;
+  margin: 17px 0 15px;
+}
+
+.founder-card .card-link {
+  margin-top: auto;
+}
+
+.council-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.council-grid article {
+  min-height: 178px;
+  padding: 23px;
+  border: 1px solid var(--line);
+  background: var(--secondary);
+}
+
+.council-grid article > span {
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.council-grid h3 {
+  margin: 42px 0 8px;
+  font-size: 19px;
+}
+
+.council-grid p {
+  margin: 0;
+  color: #9ba6a1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.council-rule {
+  margin-top: 18px;
+}
+
+.recruitment-areas {
+  gap: 12px;
+}
+
+.recruitment-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 34px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--secondary);
+}
+
+.recruitment-cta p {
+  max-width: 550px;
+  margin: 0;
+  color: #a5b0ab;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.recruitment-cta .primary-button {
+  flex-shrink: 0;
+}
+
+.founder-intro {
+  padding-top: 48px;
+  padding-bottom: 82px;
+  border-bottom: 1px solid var(--line);
+}
+
+.back-to-team {
+  margin-bottom: 38px;
+}
+
+.founder-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 7vw, 88px);
+  align-items: center;
+}
+
+.profile-portrait {
+  display: block;
+  width: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  border: 1px solid #263c37;
+  background: var(--secondary);
+}
+
+.profile-portrait-placeholder {
+  min-height: 440px;
+}
+
+.profile-portrait-placeholder > span {
+  font-size: clamp(90px, 12vw, 150px);
+}
+
+.founder-intro-content h1 {
+  margin: 28px 0 14px;
+  font-size: clamp(54px, 8vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+.profile-designation {
+  margin: 0;
+  color: var(--teal);
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.profile-branch {
+  margin: 9px 0 0;
+  color: #8e9b96;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.profile-introduction,
+.profile-mission p,
+.profile-contribution p,
+.profile-vision p {
+  color: #a5b0ab;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.profile-introduction {
+  max-width: 660px;
+  margin: 28px 0 0;
+}
+
+.profile-mission {
+  margin-top: 30px;
+  padding: 20px 22px;
+  border-left: 2px solid var(--orange);
+  background: rgba(255, 134, 84, 0.055);
+}
+
+.profile-mission > span,
+.profile-vision > span {
+  color: var(--orange);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.profile-mission p {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.profile-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.profile-list-grid article {
+  display: flex;
+  gap: 18px;
+  padding: 21px;
+  border: 1px solid var(--line);
+  background: var(--secondary);
+}
+
+.profile-list-grid article > span {
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.profile-list-grid p {
+  margin: 0;
+  color: #aab5b0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.profile-skills {
+  gap: 12px;
+}
+
+.founder-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.founder-project {
+  min-height: 245px;
+  padding: 27px;
+  border: 1px solid var(--line);
+  background: var(--secondary);
+}
+
+.founder-project h3 {
+  margin: 18px 0 12px;
+  font-size: 24px;
+}
+
+.founder-project > p {
+  color: #a5b0ab;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.founder-project .project-ownership {
+  color: var(--orange);
+}
+
+.founder-project dl {
+  margin: 22px 0 0;
+}
+
+.founder-project dl > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.founder-project dt {
+  color: #83908a;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.founder-project dd {
+  margin: 0;
+  color: #aab5b0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.project-placeholder p {
+  margin: 0;
+}
+
+.profile-contribution,
+.profile-vision {
+  max-width: 850px;
+  margin-left: auto;
+}
+
+.profile-contribution p,
+.profile-vision p {
+  margin: 0;
+}
+
+.profile-vision {
+  padding: 30px;
+  border: 1px solid #31534e;
+  background: #10201d;
+}
+
+.profile-vision p {
+  margin-top: 15px;
+  color: var(--text);
+  font-size: clamp(18px, 2.4vw, 25px);
+}
+
+.profile-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.profile-empty-note {
+  color: #87938e;
+  font-size: 13px;
+}
+
+.founder-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 28px;
+  padding-bottom: 46px;
+}
+
+.founder-pagination a {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.founder-pagination .next-founder {
+  text-align: right;
+}
+
+.founder-pagination a > span {
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.founder-pagination strong {
+  font-size: 18px;
+}
+
+.home-team-link {
+  margin-top: 26px;
+}
+
+.profile-enter {
+  animation: profile-arrive 0.55s var(--ease) both;
+}
+
+@keyframes profile-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .profile-placeholder {
@@ -1269,8 +1681,13 @@ textarea {
 
   .team-grid,
   .team-grid.compact,
-  .future-grid {
+  .future-grid,
+  .council-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .founder-card-portrait {
+    height: 185px;
   }
 
   .event-row,
@@ -1384,15 +1801,47 @@ textarea {
   .team-grid,
   .team-grid.compact,
   .future-grid,
+  .council-grid,
   .statement-grid,
   .join-reasons,
-  .detail-grid {
+  .detail-grid,
+  .founder-project-grid,
+  .profile-list-grid {
     grid-template-columns: 1fr;
   }
 
   .division-card,
-  .project-card {
+  .project-card,
+  .founder-project {
     min-height: 300px;
+  }
+
+  .founder-intro {
+    padding-top: 34px;
+    padding-bottom: 62px;
+  }
+
+  .founder-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .profile-portrait,
+  .profile-portrait-placeholder {
+    min-height: min(112vw, 430px);
+  }
+
+  .founder-card-portrait {
+    height: 225px;
+  }
+
+  .founder-card p {
+    min-height: 0;
+  }
+
+  .recruitment-cta {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .event-row,

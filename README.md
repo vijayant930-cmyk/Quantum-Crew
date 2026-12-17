@@ -11,11 +11,13 @@ technology collective.
 - `src/components/Layout.jsx` — sticky navigation, mobile menu and footer.
 - `src/components/Ui.jsx` — reusable page hero, section heading and reveal
   components.
-- `src/data.js` — centralized divisions, projects, events, team and FAQ data.
+- `src/data.js` — centralized divisions, projects, events, founder profiles and
+  FAQ data.
 - `src/content.js` — optional backend content loader with static fallback.
 - `server/server.js` — authenticated JSON backend and content API.
 - `server/admin.html` / `server/admin.js` — simple content admin UI.
-- `src/pages/` — home, about, divisions, projects, events, team and join pages.
+- `src/pages/` — home, about, divisions, projects, events, team, founder profile
+  and join pages.
 - `src/styles.css` — design system, responsive layout and motion.
 - `assets/qc-mark.svg` — existing Quantum Crew mark used by the site.
 
@@ -186,17 +188,26 @@ category, organiser, location, date, deadline, status, status detail and
 detail. Leave dates and registration links explicitly unconfirmed until they
 have been verified.
 
-## Update team information
+## Update founder and team information
 
-Edit the `team` array in `src/data.js`. The current order is:
+The public leadership cards and profiles use the `founders` array in
+`src/data.js`. Each entry controls its slug and profile URL (`/#/team/<slug>`),
+name, designation, academic branch, tagline, introduction, mission,
+responsibilities, skills, projects, contributions, vision, portrait and social
+links. Use `portrait: null` until an approved image is available. Add project
+technology, status or URL fields only after they have been verified.
 
-1. Suryansh
-2. Govind
-3. Vijayant Singh
-4. Sumit Mishra
+The `Team.jsx` page renders the cards, Founders' Council and recruitment
+sections. `FounderProfile.jsx` renders the shared profile layout, so new
+founders added to `founders` automatically appear on the Team page and in
+previous/next profile navigation. Confirm all personal and project information
+before publication.
 
-Roles, biographies and social links should be confirmed before publication.
-The proposed future structure is separate from confirmed appointments.
+The separate `team` collection remains available to the existing admin and
+content API; it does not control the Founders' Council profiles.
+Do not add non-founder members to `founders`: that array also drives council
+membership and founder navigation. When a public non-founder roster is needed,
+add a separate member collection and render it as a distinct Team page section.
 
 ## Join form email delivery
 
