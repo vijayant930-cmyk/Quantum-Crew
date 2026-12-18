@@ -68,12 +68,18 @@ function RouteMeta() {
         ? "/events"
         : location.pathname;
     const [title, description] = founder
-      ? [
-          `${founder.name} — ${founder.designation} | Quantum Crew`,
-          `Meet ${founder.name}, ${founder.designation} at Quantum Crew. Explore their responsibilities, skills, projects and vision.`,
-        ]
+      ? founder.slug === "suryansh"
+        ? [
+            "Suryansh | CRDO — Quantum Crew",
+            "Meet Suryansh, Chief Research & Development Officer at Quantum Crew. Explore his research interests, engineering projects, and work in AI and machine learning.",
+          ]
+        : [
+            `${founder.name} — ${founder.designation} | Quantum Crew`,
+            `Meet ${founder.name}, ${founder.designation} at Quantum Crew. Explore their responsibilities, skills, projects and vision.`,
+          ]
       : metadata[basePath] ||
         ["Quantum Crew", "Independent, student-led technology collective."];
+    const routeUrl = `${window.location.origin}/#${location.pathname}`;
 
     document.title = title;
     document
@@ -87,13 +93,16 @@ function RouteMeta() {
       ?.setAttribute("content", description);
     document
       .querySelector('meta[property="og:url"]')
-      ?.setAttribute(
-        "content",
-        `${window.location.origin}/#${location.pathname}`,
-      );
+      ?.setAttribute("content", routeUrl);
+    document
+      .querySelector('meta[property="og:type"]')
+      ?.setAttribute("content", founder ? "profile" : "website");
     document
       .querySelector('meta[property="og:image"]')
       ?.setAttribute("content", new URL(socialImageUrl, window.location.href).href);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", routeUrl);
   }, [location.pathname]);
 
   return null;

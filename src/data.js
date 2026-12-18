@@ -231,60 +231,167 @@ export const founders = [
   {
     slug: "suryansh",
     name: "Suryansh",
-    designation: "CRDO — Chief Research & Development Officer",
+    designation: "Chief Research & Development Officer (CRDO)",
     academicBranch: "CSE — Artificial Intelligence and Machine Learning",
-    tagline: "Driving research, innovation and technology development.",
+    academicBackground:
+      "B.Tech Computer Science and Engineering — Artificial Intelligence & Machine Learning, Lovely Professional University",
+    tagline: "Researching ideas. Engineering solutions. Building what's next.",
     introduction:
-      "A CSE — Artificial Intelligence and Machine Learning student leading research and development initiatives at Quantum Crew. His experience includes Python, C++, Django, web development and basic AI and ML knowledge.",
+      "I work at the intersection of software engineering, artificial intelligence, research, and innovation. My focus is on exploring meaningful technical problems, developing practical solutions, and turning early ideas into working systems.",
     mission:
       "Help Quantum Crew explore worthwhile research opportunities and turn promising concepts into carefully evaluated technical work.",
     responsibilities: [
-      "Lead research and development initiatives and identify emerging technologies.",
-      "Develop project proposals, research roadmaps and experimental prototypes.",
-      "Coordinate selected research and technical project teams.",
-      "Explore publications, patents, collaborations and new project opportunities.",
-      "Collaborate with the CTO on technical feasibility and support hackathon teams with research and technical problem-solving.",
+      "Develop research and innovation roadmaps.",
+      "Explore emerging technologies and technical opportunities.",
+      "Identify meaningful problems worth solving.",
+      "Develop project concepts and technical proposals.",
+      "Guide research initiatives and experimental prototypes.",
+      "Support technical teams through research and problem-solving.",
+      "Collaborate with the CEO and CTO on technical feasibility.",
+      "Explore research collaborations, publications, and intellectual property opportunities when appropriate.",
     ],
     skills: [
       "Python",
       "C++",
+      "HTML",
+      "CSS",
       "Django",
-      "Web development",
-      "Basic AI and ML knowledge",
-      "Problem-solving",
-      "Teamwork",
-      "Leadership",
-      "Project development",
-      "Research and planning",
+      "Fundamentals of AI/ML",
+      "Exploring practical AI applications",
+      "Technical problem-solving",
+      "Research exploration",
+      "Project planning",
+      "Collaborative development",
+    ],
+    skillGroups: [
+      { name: "Programming", items: ["Python", "C++"] },
+      { name: "Web development", items: ["HTML", "CSS", "Django"] },
+      {
+        name: "Artificial Intelligence",
+        items: [
+          "Fundamentals of AI/ML",
+          "Exploring practical AI applications",
+        ],
+      },
+      {
+        name: "Research and problem-solving",
+        items: [
+          "Technical problem-solving",
+          "Research exploration",
+          "Project planning",
+          "Collaborative development",
+        ],
+      },
+    ],
+    researchInterests: [
+      {
+        stage: "Learning now",
+        items: [
+          "Artificial Intelligence and Machine Learning",
+          "Software Engineering",
+        ],
+      },
+      {
+        stage: "Actively exploring",
+        items: [
+          "AI in Education",
+          "Intelligent Agents and Automation",
+        ],
+      },
+      {
+        stage: "Long-term interests",
+        items: [
+          "Human-Computer Interaction",
+          "Scalable and intelligent systems",
+        ],
+      },
+    ],
+    journey: [
+      {
+        label: "Foundations",
+        detail:
+          "Studying Computer Science and Engineering with a focus on Artificial Intelligence and Machine Learning.",
+      },
+      {
+        label: "Project practice",
+        detail:
+          "Building and exploring software projects, including ReCircuit and Pipeline.",
+      },
+      {
+        label: "Independent venture",
+        detail:
+          "Developing Infotris as an independent learning-focused project.",
+      },
+      {
+        label: "Quantum Crew",
+        detail:
+          "Serving on the founding team as Chief Research & Development Officer.",
+      },
     ],
     projects: [
       {
         name: "Infotris",
-        description: "An independent AI/EdTech venture.",
-        contribution: "Specific contribution details have not been provided.",
+        category: "Independent AI/EdTech Venture",
+        description:
+          "An AI-powered learning initiative focused on helping students understand problems, learn from mistakes, and develop deeper conceptual understanding.",
+        problem:
+          "Make learning more structured and practical through guided trails, problem-solving, and connected concepts.",
+        contribution:
+          "Founded and building Infotris independently, outside Quantum Crew.",
         ownership: "Independent project; not owned by Quantum Crew.",
+        technologies: ["HTML (repository language)"],
+        status:
+          "Early-stage project; a public website is available, and the repository describes development as ongoing.",
+        url: "https://github.com/suryansh-cse/Infotris",
+        liveUrl: "https://infotris.com",
       },
       {
         name: "ReCircuit",
-        description: "Project experience associated with ReCircuit.",
-        contribution: "Specific contribution details have not been provided.",
+        category: "Project Development",
+        description:
+          "An IoT-powered e-waste collection, monitoring, and recycling platform connecting users, smart bins, collections, and recycling workflows.",
+        problem:
+          "Organize e-waste submissions, smart-bin monitoring, pickups, collections, and recycling records in one web application.",
+        contribution:
+          "Project experience; feature-level individual responsibilities are not documented in the repository README.",
+        technologies: [
+          "Python",
+          "Django",
+          "Django REST Framework",
+          "SQLite",
+          "ESP32",
+        ],
+        status:
+          "In development; the README documents the foundation and monitoring work.",
+        url: "https://github.com/suryansh-cse/ReCircuit",
       },
       {
         name: "Pipeline",
-        description: "A project associated with Smart India Hackathon (SIH).",
+        category: "Smart India Hackathon (SIH) Project Experience",
+        description:
+          "A project associated with Smart India Hackathon. The public repository is empty, so the challenge statement and proposed solution are not documented.",
+        problem: "Project brief not provided.",
         contribution: "Specific contribution details have not been provided.",
+        technologies: [],
+        status:
+          "Repository exists, but project details and current status are unconfirmed.",
+        url: "https://github.com/suryansh-cse/pipeline",
       },
     ],
     projectNote: null,
     contributions:
-      "Leads research and innovation planning, coordinates selected technical project teams and evaluates opportunities with the CTO and hackathon teams.",
+      "Leading the research and development direction at Quantum Crew, exploring emerging technologies, evaluating ideas, and helping transform promising concepts into practical technical projects.",
     vision:
       "Give research and innovation a clear direction, connecting emerging ideas with thoughtful experiments and collaborative technical work.",
     portrait: null,
     socialLinks: [
       {
-        label: "Instagram",
-        url: "https://www.instagram.com/suryansh1_0",
+        label: "GitHub",
+        url: "https://github.com/suryansh-cse",
+      },
+      {
+        label: "LinkedIn",
+        url: "https://www.linkedin.com/in/suryansh-cse10",
       },
     ],
   },
